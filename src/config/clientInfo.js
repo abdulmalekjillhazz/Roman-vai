@@ -9,7 +9,7 @@ export const CLIENT_INFO = {
   domain: process.env.NEXT_PUBLIC_SITE_URL || 'https://classicaldecorid.com',
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '971543532585',
   phoneDisplay: process.env.NEXT_PUBLIC_PHONE_DISPLAY || '+971 543 532 585',
-  email: process.env.NEXT_PUBLIC_CLIENT_EMAIL || 'info@classicaldecorid.com',
+  email: process.env.NEXT_PUBLIC_CLIENT_EMAIL || 'contact@classicaldecorid.com',
   secondaryEmail: 'contact@classicaldecorid.com',
   location: 'Dubai, United Arab Emirates',
   workingHours: 'Saturday – Thursday, 9:00 AM – 6:00 PM (GST)',

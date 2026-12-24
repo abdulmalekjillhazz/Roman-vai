@@ -1,26 +1,37 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import axios from 'axios';
-import SEOHead from '../components/public/SEOHead.jsx';
+import { ArrowRight, Mail, MessageCircle } from 'lucide-react';
 import FallbackImage from '../components/public/FallbackImage.jsx';
 import OfficialArchiveVaultCard from '../components/public/OfficialArchiveVaultCard.jsx';
 import { getWhatsAppInquiryLink } from '../utils/whatsappHelper.js';
-import { CLIENT_INFO } from '../config/clientInfo.js';
+import { OFFICIAL_EMAIL, PRODUCT_SEO_CONTENT } from '../config/seoContent.js';
 import cloudCatalog from '../../data/products_cloudinary.json';
 import localCatalog from '../../data/products_data.json';
 
 const STATIC_CATALOG = cloudCatalog.length ? cloudCatalog : localCatalog;
 
-export default function ProductDetailPage({ onOpenQuote, slug }) {
-  const [product, setProduct] = useState(null);
+export default function ProductDetailPage({ onOpenQuote, slug, initialProduct = null }) {
+  const [product, setProduct] = useState(initialProduct);
   const [selectedImage, setSelectedImage] = useState(0);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!initialProduct);
   const fallbackImage = '/assets/decorforall/flexible-stone-desert-gold-accent-wall-10.webp';
 
   useEffect(() => {
+    if (initialProduct && (initialProduct.slug === slug || initialProduct.id === slug)) {
+      setProduct(initialProduct);
+      setLoading(false);
+    }
+  }, [initialProduct, slug]);
+
+  useEffect(() => {
     const controller = new AbortController();
-    setLoading(true);
-    setProduct(null);
+    const hasMatchingInitial = Boolean(initialProduct && (initialProduct.slug === slug || initialProduct.id === slug));
+    if (!hasMatchingInitial) {
+      setLoading(true);
+      setProduct(null);
+    }
+
     const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL || '/api';
     axios
       .get(`${apiBase}/products/${slug}`, { signal: controller.signal })
@@ -34,12 +45,12 @@ export default function ProductDetailPage({ onOpenQuote, slug }) {
       .catch(error => {
         if (controller.signal.aborted) return;
         if (error.response?.status === 404) {
-          setProduct(null);
+          if (!hasMatchingInitial) setProduct(null);
           return;
         }
+        if (hasMatchingInitial) return;
         const staticProduct = STATIC_CATALOG.find(item => item.slug === slug || item.id === slug);
         if (staticProduct) {
-          console.warn(`Using built-in catalog details for "${slug}" because the product API is unavailable.`, error);
           setProduct(staticProduct);
           setSelectedImage(0);
           return;
@@ -52,7 +63,7 @@ export default function ProductDetailPage({ onOpenQuote, slug }) {
       });
 
     return () => controller.abort();
-  }, [slug]);
+  }, [slug, initialProduct]);
 
   if (loading) {
     return (
@@ -65,7 +76,7 @@ export default function ProductDetailPage({ onOpenQuote, slug }) {
   if (!product) {
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center p-6 text-center">
-        <h2 className="font-display text-2xl font-bold text-brand-charcoal">Material Not Found</h2>
+        <h1 className="font-display text-2xl font-bold text-brand-charcoal">Material Not Found</h1>
         <p className="font-sans text-sm text-brand-muted mt-2">The requested specification sheet could not be located.</p>
         <Link href="/" className="mt-5 px-5 py-2.5 bg-brand-charcoal text-white rounded-xl text-xs font-bold font-sans">
           Return to Trade Catalog
@@ -77,35 +88,31 @@ export default function ProductDetailPage({ onOpenQuote, slug }) {
   const sku = product.sku || product.pfcCode || product.id || 'N/A';
   const waLink = getWhatsAppInquiryLink({ product, category: product.categoryName });
   const images = product.images && product.images.length > 0 ? product.images : [];
+  const seoCopy = PRODUCT_SEO_CONTENT[product.slug] || null;
+  const mailLink = `mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent(`Sample & Quotation Inquiry — ${product.name}`)}`;
 
   return (
     <div className="bg-brand-cream min-h-screen py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
-      <SEOHead
-        title={`${product.name} | Premium Interior Material Supplier in Dubai, UAE`}
-        description={product.seoDescription || `Discover ${product.name} by Classical Decor ID, a premium architectural material for Dubai and UAE residential, commercial, and hospitality projects.`}
-        canonicalPath={`/product/${product.slug}`}
-      />
-
       <div className="max-w-6xl mx-auto">
         {/* Breadcrumb Navigation */}
-        <nav className="flex items-center gap-2 text-xs font-sans text-brand-muted mb-6">
-          <Link href="/" className="hover:text-brand-charcoal transition">Catalog</Link>
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs font-sans text-brand-muted mb-6">
+          <Link href="/" className="hover:text-brand-charcoal transition">Home</Link>
           <span>/</span>
-          <Link href={`/category/${product.category}`} className="hover:text-brand-charcoal transition capitalize">
-            {product.categoryName}
+          <Link href={`/category/${product.category || 'flooring-products'}`} className="hover:text-brand-charcoal transition capitalize">
+            {product.categoryName || 'Materials'}
           </Link>
           <span>/</span>
-          <span className="font-mono text-brand-charcoal">{sku}</span>
+          <span className="font-medium text-brand-charcoal">{product.name}</span>
         </nav>
 
         {/* Product Specification Box */}
         <div className="bg-white rounded-3xl border border-brand-sand overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 p-6 sm:p-10">
-          {/* Gallery View - 100% Clean Image, Zero Overlays Disrupting the Photo */}
+          {/* Gallery View */}
           <div className="flex flex-col gap-4">
             <div className="relative h-80 sm:h-96 md:h-[420px] rounded-2xl bg-stone-100 overflow-hidden border border-brand-sand/50 shadow-inner">
               <FallbackImage
                 src={images[selectedImage] || images[0] || fallbackImage}
-                alt={product.name}
+                alt={seoCopy ? `${seoCopy.h1} finish texture` : `${product.name} architectural surface in Dubai`}
                 className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                 fallbackSrc={fallbackImage}
                 cloudinaryWidth={1200}
@@ -114,7 +121,7 @@ export default function ProductDetailPage({ onOpenQuote, slug }) {
               />
             </div>
 
-            {/* Clean Status & SKU Bar Placed Safely Below Image (Never Obstructing the Photo) */}
+            {/* Clean Status & SKU Bar */}
             <div className="flex items-center justify-between gap-2 px-1">
               <span className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full ${
                 product.inStock ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-stone-100 text-stone-700'
@@ -127,7 +134,7 @@ export default function ProductDetailPage({ onOpenQuote, slug }) {
               </span>
             </div>
 
-            {/* Thumbnail selector - Clean without Number Clutter */}
+            {/* Thumbnail selector */}
             {images.length > 1 && (
               <div className="flex flex-col gap-2">
                 <div className="flex items-center justify-between text-xs text-brand-muted">
@@ -140,14 +147,22 @@ export default function ProductDetailPage({ onOpenQuote, slug }) {
                       key={idx}
                       type="button"
                       onClick={() => setSelectedImage(idx)}
-                      aria-label={`Select finish option`}
+                      aria-label={`Select ${product.name} finish option ${idx + 1}`}
                       className={`group relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border-2 transition-all ${
                         selectedImage === idx
                           ? 'border-[#E5A924] ring-2 ring-[#E5A924]/40 scale-105 shadow-md'
                           : 'border-brand-sand/70 opacity-70 hover:opacity-100 hover:border-stone-400'
                       }`}
                     >
-                      <FallbackImage src={img || fallbackImage} alt="" className="h-full w-full object-cover" fallbackSrc={fallbackImage} cloudinaryWidth={160} loading="lazy" decoding="async" />
+                      <FallbackImage
+                        src={img || fallbackImage}
+                        alt={`${product.name} finish sample ${idx + 1}`}
+                        className="h-full w-full object-cover"
+                        fallbackSrc={fallbackImage}
+                        cloudinaryWidth={160}
+                        loading="lazy"
+                        decoding="async"
+                      />
                     </button>
                   ))}
                 </div>
@@ -155,67 +170,73 @@ export default function ProductDetailPage({ onOpenQuote, slug }) {
             )}
           </div>
 
-          {/* Details & Millimeter Specifications */}
+          {/* Details & Specifications */}
           <div className="flex flex-col justify-between">
             <div>
               <span className="font-sans text-xs uppercase tracking-[0.2em] text-brand-bronze font-bold">
-                {product.categoryName}
+                {seoCopy?.eyebrow || product.categoryName}
               </span>
               <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-brand-charcoal mt-1.5 leading-tight">
-                {product.name}
+                {seoCopy?.h1 || product.name}
               </h1>
 
               <p className="font-sans text-sm text-brand-muted mt-4 leading-relaxed">
-                {product.description}
+                {seoCopy?.lead || product.description}
               </p>
 
               {/* Technical Spec Sheet Table */}
               <div className="mt-8 rounded-2xl border border-brand-sand bg-brand-cream/60 p-5 sm:p-6">
-              <h3 className="border-b border-brand-sand/80 pb-3 font-display text-xs font-bold uppercase tracking-wider text-brand-charcoal">
-                Product Specifications
-              </h3>
+                <h2 className="border-b border-brand-sand/80 pb-3 font-display text-xs font-bold uppercase tracking-wider text-brand-charcoal">
+                  Product Specifications
+                </h2>
 
-              <dl className="mt-3.5 space-y-2.5 font-sans text-xs">
-                <div className="flex justify-between border-b border-brand-sand/40 py-1">
-                  <dt className="text-brand-muted">Thickness</dt>
-                  <dd className="font-mono font-semibold text-brand-charcoal">{product.specifications?.thickness || 'N/A'}</dd>
-                </div>
-                <div className="flex justify-between border-b border-brand-sand/40 py-1">
-                  <dt className="text-brand-muted">Dimensions</dt>
-                  <dd className="font-mono font-semibold text-brand-charcoal">{product.specifications?.dimensions || 'N/A'}</dd>
-                </div>
-                <div className="flex justify-between border-b border-brand-sand/40 py-1">
-                  <dt className="text-brand-muted">Material</dt>
-                  <dd className="max-w-[60%] text-right font-sans font-medium text-brand-charcoal">{product.specifications?.material || 'N/A'}</dd>
-                </div>
-                <div className="flex justify-between py-1">
-                  <dt className="text-brand-muted">Delivery</dt>
-                  <dd className="font-sans font-semibold text-emerald-700">Dubai & UAE delivery support</dd>
-                </div>
-              </dl>
-
-              {product.specifications?.features && product.specifications.features.length > 0 && (
-                <div className="mt-4 border-t border-brand-sand/80 pt-4">
-                  <h4 className="mb-2 font-sans text-[11px] font-bold uppercase tracking-wider text-brand-muted">
-                    Key Features
-                  </h4>
-                  <div className="flex flex-wrap gap-1.5">
-                    {product.specifications.features.map((feat, i) => (
-                      <span key={i} className="rounded-md border border-brand-sand bg-white px-2.5 py-1 font-sans text-[11px] text-brand-charcoal">
-                        ✓ {feat}
-                      </span>
-                    ))}
+                <dl className="mt-3.5 space-y-2.5 font-sans text-xs">
+                  <div className="flex justify-between border-b border-brand-sand/40 py-1 gap-4">
+                    <dt className="text-brand-muted">Thickness</dt>
+                    <dd className="font-mono font-semibold text-brand-charcoal text-right">{product.specifications?.thickness || 'Available on request'}</dd>
                   </div>
-                </div>
-              )}
+                  <div className="flex justify-between border-b border-brand-sand/40 py-1 gap-4">
+                    <dt className="text-brand-muted">Dimensions</dt>
+                    <dd className="font-mono font-semibold text-brand-charcoal text-right">{product.specifications?.dimensions || 'Available on request'}</dd>
+                  </div>
+                  <div className="flex justify-between border-b border-brand-sand/40 py-1 gap-4">
+                    <dt className="text-brand-muted">Material</dt>
+                    <dd className="max-w-[60%] text-right font-sans font-medium text-brand-charcoal">{product.specifications?.material || 'Architectural grade'}</dd>
+                  </div>
+                  <div className="flex justify-between py-1 gap-4">
+                    <dt className="text-brand-muted">Delivery</dt>
+                    <dd className="font-sans font-semibold text-emerald-700 text-right">Dubai &amp; UAE dispatch support</dd>
+                  </div>
+                </dl>
+
+                {product.specifications?.features && product.specifications.features.length > 0 && (
+                  <div className="mt-4 border-t border-brand-sand/80 pt-4">
+                    <h3 className="mb-2 font-sans text-[11px] font-bold uppercase tracking-wider text-brand-muted">
+                      Key Highlights
+                    </h3>
+                    <div className="flex flex-wrap gap-1.5">
+                      {product.specifications.features.map((feat, i) => (
+                        <span key={i} className="rounded-md border border-brand-sand bg-white px-2.5 py-1 font-sans text-[11px] text-brand-charcoal">
+                          ✓ {feat}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <p className="mt-4 text-xs font-sans text-stone-500 leading-relaxed">
+                Looking for pricing? Every space is quoted individually based on finish, quantity, trims, and delivery location. Reach out anytime—we reply quickly with clear options and sample availability.
+              </p>
             </div>
 
-            <div className="mt-8 grid grid-cols-1 gap-3.5 pt-4 sm:grid-cols-2">
+            <div className="mt-6 grid grid-cols-1 gap-3 pt-2 sm:grid-cols-2">
               <button
-                onClick={() => onOpenQuote(`${product.name} (SKU: ${sku})`)}
+                type="button"
+                onClick={() => onOpenQuote?.(`${product.name} (SKU: ${sku})`)}
                 className="w-full rounded-xl border border-brand-charcoal bg-white px-4 py-3.5 text-xs font-sans font-bold tracking-wide text-brand-charcoal shadow-sm transition hover:bg-brand-cream"
               >
-                Request official catalog & quote
+                Request Free Sample &amp; Quote
               </button>
               <a
                 href={waLink}
@@ -223,13 +244,144 @@ export default function ProductDetailPage({ onOpenQuote, slug }) {
                 rel="noopener noreferrer"
                 className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-whatsapp px-4 py-3.5 text-center text-xs font-sans font-bold tracking-wide text-white shadow-sm transition hover:bg-emerald-600"
               >
-                <span>💬</span> 1-click WhatsApp quote
+                <MessageCircle className="w-4 h-4" />
+                <span>Chat on WhatsApp</span>
               </a>
             </div>
           </div>
         </div>
 
-        {/* Heavy Vault Banner arriving with physical gravitas */}
+        {/* Rich Humanized Editorial Guide & Comparison (SPC / LVT Pillar Content) */}
+        {seoCopy && (
+          <div className="mt-10 space-y-8">
+            <article className="rounded-3xl border border-brand-sand bg-white p-6 sm:p-10 shadow-xs space-y-8">
+              {seoCopy.sections.map((section, idx) => (
+                <section key={idx} className="max-w-4xl">
+                  <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-brand-charcoal tracking-tight">
+                    {section.heading}
+                  </h2>
+                  {section.paragraphs?.map((para, pIdx) => (
+                    <p key={pIdx} className="mt-3 font-sans text-sm sm:text-[15px] leading-relaxed text-stone-600">
+                      {para}
+                    </p>
+                  ))}
+                  {section.bullets?.length > 0 && (
+                    <ul className="mt-4 space-y-2.5 font-sans text-sm text-stone-700">
+                      {section.bullets.map((bullet, bIdx) => (
+                        <li key={bIdx} className="flex items-start gap-2.5">
+                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#E5A924]" />
+                          <span className="leading-relaxed">{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </section>
+              ))}
+
+              {/* Side-by-Side SPC vs LVT Comparison */}
+              {seoCopy.comparison && (
+                <section className="pt-6 border-t border-brand-sand/70">
+                  <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
+                    <div className="max-w-2xl">
+                      <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-brand-charcoal tracking-tight">
+                        {seoCopy.comparison.heading}
+                      </h2>
+                      <p className="mt-2 font-sans text-sm text-stone-600 leading-relaxed">
+                        {seoCopy.comparison.intro}
+                      </p>
+                    </div>
+                    {seoCopy.comparison.relatedLink && (
+                      <Link
+                        href={seoCopy.comparison.relatedLink.href}
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-amber-400/60 bg-amber-50/70 px-4 py-2.5 text-xs font-bold text-amber-950 hover:bg-amber-100 transition shrink-0"
+                      >
+                        <span>{seoCopy.comparison.relatedLink.label}</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    )}
+                  </div>
+
+                  <div className="overflow-x-auto rounded-2xl border border-brand-sand/80">
+                    <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                      <thead className="bg-stone-900 text-stone-100 font-mono text-[11px] uppercase tracking-wider">
+                        <tr>
+                          <th className="py-3.5 px-4 sm:px-5">What Matters</th>
+                          <th className="py-3.5 px-4 sm:px-5 text-[#E5A924]">SPC Flooring</th>
+                          <th className="py-3.5 px-4 sm:px-5">LVT Flooring</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-brand-sand/50 bg-white">
+                        {seoCopy.comparison.rows.map((row, rIdx) => (
+                          <tr key={rIdx} className="hover:bg-brand-cream/40 transition-colors">
+                            <td className="py-3.5 px-4 sm:px-5 font-semibold text-stone-900">{row.feature}</td>
+                            <td className="py-3.5 px-4 sm:px-5 text-stone-700">{row.spc}</td>
+                            <td className="py-3.5 px-4 sm:px-5 text-stone-700">{row.lvt}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              )}
+
+              {/* Warm Contact-First Quotation Banner (Zero Online Prices) */}
+              <section className="rounded-2xl bg-gradient-to-r from-stone-950 via-[#1c1917] to-stone-950 p-6 sm:p-8 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div className="max-w-2xl">
+                  <h2 className="font-serif text-2xl font-semibold text-white">
+                    {seoCopy.ctaTitle}
+                  </h2>
+                  <p className="mt-2 font-sans text-xs sm:text-sm text-stone-300 leading-relaxed">
+                    {seoCopy.ctaText}
+                  </p>
+                </div>
+                <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+                  <a
+                    href={waLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 py-3 text-xs font-bold text-white hover:bg-emerald-600 transition"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    WhatsApp Us
+                  </a>
+                  <a
+                    href={mailLink}
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-xs font-bold text-white hover:bg-white/20 transition"
+                  >
+                    <Mail className="w-4 h-4 text-[#E5A924]" />
+                    Email Team
+                  </a>
+                </div>
+              </section>
+            </article>
+
+            {/* Product-Specific Humanized FAQs */}
+            {seoCopy.faqs?.length > 0 && (
+              <section aria-labelledby="product-faq-title" className="rounded-3xl border border-brand-sand bg-white p-6 sm:p-10 shadow-xs">
+                <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-brand-bronze">
+                  Helpful Answers
+                </span>
+                <h2 id="product-faq-title" className="mt-1 font-serif text-2xl sm:text-3xl font-semibold text-brand-charcoal">
+                  Common Questions About {product.name}
+                </h2>
+                <div className="mt-6 divide-y divide-brand-sand/60">
+                  {seoCopy.faqs.map((faq, fIdx) => (
+                    <div key={fIdx} className="py-4 first:pt-0 last:pb-0">
+                      <h3 className="font-display text-sm sm:text-base font-bold text-stone-900">
+                        {faq.question}
+                      </h3>
+                      <p className="mt-1.5 font-sans text-xs sm:text-sm text-stone-600 leading-relaxed">
+                        {faq.answer}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+          </div>
+        )}
+
+        {/* Heavy Vault Banner */}
         <OfficialArchiveVaultCard
           categorySlug={product.slug}
           categoryTitle={product.name}
@@ -241,11 +393,11 @@ export default function ProductDetailPage({ onOpenQuote, slug }) {
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-brand-sand/60 pb-4">
             <div>
               <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-brand-bronze">
-                Architectural Portfolio · Dubai & UAE
+                Architectural Portfolio · Dubai &amp; UAE
               </span>
-              <h3 className="font-serif text-lg sm:text-xl font-bold text-brand-charcoal mt-1">
+              <h2 className="font-serif text-lg sm:text-xl font-bold text-brand-charcoal mt-1">
                 Explore More Material Collections
-              </h3>
+              </h2>
             </div>
             <Link
               href="/#product-catalog"
@@ -254,7 +406,7 @@ export default function ProductDetailPage({ onOpenQuote, slug }) {
               Back to Catalog
             </Link>
           </div>
-          
+
           <div className="mt-5 flex flex-wrap gap-2">
             {[
               { name: 'SPC Flooring', slug: 'spc-flooring' },
@@ -286,6 +438,5 @@ export default function ProductDetailPage({ onOpenQuote, slug }) {
         </div>
       </div>
     </div>
-  </div>
   );
 }

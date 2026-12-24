@@ -3,46 +3,70 @@ import { FAQ } from '../models/FAQ.js';
 import { booleanField, orderField, textField } from '../utils/validation.js';
 
 export function buildFallbackFAQs() {
+  const now = new Date().toISOString();
   return [
     {
       _id: 'faq-fallback-1',
-      question: 'What are your delivery timelines across Dubai and the UAE?',
-      answer: 'In-stock materials are delivered within 24 to 48 hours across Dubai, Sharjah, and Ajman. Deliveries to Abu Dhabi, Ras Al Khaimah, Fujairah, and Umm Al Quwain are completed within 2 to 3 business days. Urgent same-day site dispatches and coordinated crane offloading for large commercial projects can also be arranged upon request.',
+      question: 'Should I choose SPC flooring or LVT flooring for my space in Dubai?',
+      answer:
+        'It depends on how the room is used. SPC (Stone Polymer Composite) has a rigid limestone core that stands up exceptionally well to humidity, heavy furniture, and busy hallways—making it a favorite for villas, kitchens, and offices. LVT (Luxury Vinyl Tile) feels slightly softer and quieter underfoot, so designers often pick it for bedrooms, hotel suites, boutiques, and lounge areas. If you tell us about your space, our team will happily recommend the right build for your project.',
       order: 1,
       isActive: true,
-      createdAt: new Date().toISOString()
+      createdAt: now
     },
     {
       _id: 'faq-fallback-2',
-      question: 'Can interior designers and contractors request physical material sample boxes?',
-      answer: 'Yes, we provide complimentary VIP architectural sample boxes for registered interior designers, consultants, and contractors. Each box includes genuine cut samples of our SPC flooring, flexible stone veneers, PU rock panels, and WPC fluted louvers alongside full technical specification sheets, delivered to your office or job site within 24 to 48 hours.',
+      question: 'Can I see and feel the actual samples before deciding?',
+      answer:
+        'Of course—choosing flooring or wall finishes from a screen alone is never easy. We put together complimentary architectural sample boxes with real cut pieces of SPC flooring, LVT tiles, flexible stone, PU stone, and WPC fluted panels, along with technical sheets. Just message us on WhatsApp or email contact@classicaldecorid.com, and we can send samples straight to your office, site, or home anywhere in Dubai and the UAE.',
       order: 2,
       isActive: true,
-      createdAt: new Date().toISOString()
+      createdAt: now
     },
     {
       _id: 'faq-fallback-3',
-      question: 'What is the Minimum Order Quantity (MOQ) for wholesale trade supply?',
-      answer: 'There is zero minimum order quantity on in-stock warehouse inventory—you can purchase from a single box or panel up to full 20ft/40ft container volumes. Tiered wholesale contractor discounts apply automatically for full-pallet and multi-unit villa project volumes.',
+      question: 'How do I get a quotation, and why are prices not listed online?',
+      answer:
+        'Every project is a little different—the right finish, thickness, wear layer, total area, trims, and delivery location all affect what makes the most sense. Instead of showing generic numbers that might not fit your job, we prepare a clear, tailored quote directly for you. Send us your approximate square meters or floor plan on WhatsApp (+971 543 532 585) or at contact@classicaldecorid.com, and our trade desk will reply quickly with options suited to your budget.',
       order: 3,
       isActive: true,
-      createdAt: new Date().toISOString()
+      createdAt: now
     },
     {
       _id: 'faq-fallback-4',
-      question: 'Are Classical Decor ID materials certified waterproof and fire retardant for UAE codes?',
-      answer: 'Yes, our SPC rigid core flooring is 100% waterproof, termite-proof, and rated for high-humidity coastal environments. Our WPC cladding and PU stone panels feature Class B1 fire-retardant certification, non-toxic eco formulations, and full compliance with UAE building interior safety requirements.',
+      question: 'How fast do you deliver across Dubai and the rest of the UAE?',
+      answer:
+        'For in-stock flooring and wall finishes, we typically dispatch within 24 to 48 hours across Dubai, Sharjah, and Ajman. Deliveries to Abu Dhabi, Ras Al Khaimah, Fujairah, and Umm Al Quwain generally take 2 to 3 business days. If you are working against a tight handover date, let us know early so we can coordinate the schedule with your site team.',
       order: 4,
       isActive: true,
-      createdAt: new Date().toISOString()
+      createdAt: now
     },
     {
       _id: 'faq-fallback-5',
-      question: 'Do you supply matching installation trims, profiles, and adhesives?',
-      answer: 'Yes, we stock comprehensive collections of color-matched aluminum edge trims, skirting boards, stair nosing, structural bonding silicon, and expansion profiles designed specifically for seamless installation with our surfaces.',
+      question: 'Do you supply homeowners too, or only contractors and designers?',
+      answer:
+        'We work with both. Interior designers, fit-out contractors, and developers rely on us for project-scale supply and specification support, while homeowners renovating a single apartment or villa are just as welcome. There is no rigid minimum order on local in-stock items—reach out with whatever you are planning and we will guide you through it.',
       order: 5,
       isActive: true,
-      createdAt: new Date().toISOString()
+      createdAt: now
+    },
+    {
+      _id: 'faq-fallback-6',
+      question: 'Are your flooring and wall materials suited to UAE humidity and heat?',
+      answer:
+        'Yes. Our SPC rigid core flooring is 100% waterproof and built to stay stable through humid weather and constant air-conditioning cycles without warping. Our LVT flooring carries commercial-grade wear protection and R10 slip resistance, and our WPC wall panels and PU stone cladding are engineered for low maintenance and indoor safety compliance. Ask us for the technical datasheet of any product you are specifying.',
+      order: 6,
+      isActive: true,
+      createdAt: now
+    },
+    {
+      _id: 'faq-fallback-7',
+      question: 'Do you also provide matching trims, skirting, underlay, and installation guidance?',
+      answer:
+        'Yes. To make installation straightforward for your contractor, we stock matching aluminum edge trims, stair nosing, skirting profiles, and structural adhesives designed to pair cleanly with our floors and wall panels. Share your layout or installer questions with our team and we will make sure nothing gets missed on site.',
+      order: 7,
+      isActive: true,
+      createdAt: now
     }
   ];
 }

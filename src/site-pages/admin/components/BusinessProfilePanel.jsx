@@ -178,7 +178,7 @@ export default function BusinessProfilePanel({ businessProfileManager }) {
                     type="email"
                     value={form.contactEmail || ''}
                     onChange={e => handleFieldChange('contactEmail', e.target.value)}
-                    placeholder="info@classicaldecorid.com"
+                    placeholder="contact@classicaldecorid.com"
                     className="w-full px-3 py-2 text-xs rounded-lg border border-brand-sand focus:outline-hidden focus:border-brand-charcoal"
                   />
                 </div>

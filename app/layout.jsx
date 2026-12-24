@@ -7,16 +7,30 @@ const businessSchema = {
   alternateName: 'classicaldecorid',
   slogan: 'DESIGN • DECOR • PERFECT',
   url: 'https://classicaldecorid.com',
+  image: 'https://classicaldecorid.com/assets/business-card-cream.jpeg',
   telephone: '+971543532585',
-  email: 'info@classicaldecorid.com',
+  email: 'contact@classicaldecorid.com',
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Dubai',
+    addressRegion: 'Dubai',
     addressCountry: 'AE'
   },
+  areaServed: [
+    { '@type': 'City', name: 'Dubai' },
+    { '@type': 'City', name: 'Sharjah' },
+    { '@type': 'City', name: 'Abu Dhabi' },
+    { '@type': 'City', name: 'Ajman' },
+    { '@type': 'Country', name: 'United Arab Emirates' }
+  ],
+  sameAs: [
+    'https://www.instagram.com/classicaldecorid',
+    'https://www.facebook.com/classicaldecorid',
+    'https://www.linkedin.com/company/classicaldecorid'
+  ],
   openingHours: 'Sa-Th 09:00-18:00',
   description:
-    'Dubai architectural materials supplier specializing in luxury interior and exterior surfaces.'
+    'Dubai-based supplier of SPC rigid core flooring, LVT luxury vinyl tiles, flexible stone veneers, PU stone, WPC wall panels, and acoustic slat louvers across the UAE. Contact us for complimentary samples and custom project quotes.'
 };
 
 export const viewport = {
@@ -28,9 +42,9 @@ export const viewport = {
 
 export const metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://classicaldecorid.com'),
-  title: 'Classical Decor ID | Luxury Interior Materials Supplier in Dubai, UAE',
+  title: 'Classical Decor ID | SPC & LVT Flooring and Interior Materials in Dubai',
   description:
-    'Premium B2B supply of SPC flooring, WPC wall panels, flexible stone, PU stone, and architectural finishes across Dubai and the UAE.',
+    'Dubai supplier of waterproof SPC flooring, commercial LVT tiles, flexible stone, PU stone, and WPC wall panels across the UAE. Request free sample boxes and a tailored quote.',
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },

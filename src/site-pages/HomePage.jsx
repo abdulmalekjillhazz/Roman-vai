@@ -14,6 +14,7 @@ import CustomerReviewsSection from '../components/public/CustomerReviewsSection.
 import cloudCatalog from '../../data/products_cloudinary.json';
 import localCatalog from '../../data/products_data.json';
 import { CLIENT_INFO } from '../config/clientInfo.js';
+import { CATEGORY_SEO_CONTENT } from '../config/seoContent.js';
 
 const INITIAL_CATALOG = cloudCatalog.length ? cloudCatalog : localCatalog;
 
@@ -123,10 +124,9 @@ export default function HomePage({ onOpenQuote, categorySlug }) {
   return (
     <div className="bg-[#FAF6EE] min-h-screen">
       <SEOHead
-        title={`${CLIENT_INFO.brandName} | Architectural Materials & Finishes, Dubai`}
-        description="Explore 15 official architectural surfaces: flexible stone, PU stone, WPC panels, SPC flooring, and aluminum profiles. Direct B2B supplier in Dubai and UAE."
+        title={`${CLIENT_INFO.brandName} | SPC & LVT Flooring and Interior Materials in Dubai`}
+        description="Explore 15 official architectural surfaces: SPC flooring, LVT tiles, flexible stone, PU stone, WPC panels, and aluminum profiles. Request free samples and a tailored quote in Dubai and UAE."
         canonicalPath={categorySlug ? `/category/${categorySlug}` : '/'}
-        faqs={loadedFaqs}
       />
 
       {/* 1. Full-Bleed Hero Presentation */}
@@ -187,14 +187,22 @@ export default function HomePage({ onOpenQuote, categorySlug }) {
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-amber-800/20 bg-amber-800/5 px-3 py-1 text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-amber-900">
               <Sparkles className="h-3 w-3 text-[#E5A924]" />
-              Official Architectural Specifications · Dubai & UAE
+              {categorySlug ? 'Curated Collection · Dubai & UAE' : 'Official Architectural Specifications · Dubai & UAE'}
             </div>
-            <h2 id="catalog-title" className="mt-3 max-w-[12ch] font-serif text-4xl font-semibold leading-[0.95] tracking-tight text-stone-900 sm:max-w-none sm:text-5xl lg:text-6xl">
-              Find your finish.
-            </h2>
+            {categorySlug ? (
+              <h1 id="catalog-title" className="mt-3 max-w-2xl font-serif text-4xl font-semibold leading-[1.02] tracking-tight text-stone-900 sm:text-5xl lg:text-6xl">
+                {CATEGORY_SEO_CONTENT[categorySlug]?.h1 || 'Architectural Materials in Dubai'}
+              </h1>
+            ) : (
+              <h2 id="catalog-title" className="mt-3 max-w-[12ch] font-serif text-4xl font-semibold leading-[0.95] tracking-tight text-stone-900 sm:max-w-none sm:text-5xl lg:text-6xl">
+                Find your finish.
+              </h2>
+            )}
           </div>
           <p className="max-w-md text-xs sm:text-sm leading-relaxed text-stone-600 font-sans">
-            Engineered architectural surfaces for luxury residential villas, commercial developments, and hospitality projects. Instant UAE supply and physical sample boxes.
+            {categorySlug && CATEGORY_SEO_CONTENT[categorySlug]?.intro
+              ? CATEGORY_SEO_CONTENT[categorySlug].intro
+              : 'Engineered architectural surfaces for luxury residential villas, commercial developments, and hospitality projects. Instant UAE supply and physical sample boxes.'}
           </p>
         </div>
 

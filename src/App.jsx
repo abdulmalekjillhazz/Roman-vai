@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { HelmetProvider } from 'react-helmet-async';
 import Navbar from './components/public/Navbar.jsx';
@@ -49,7 +50,10 @@ export default function App({ children }) {
   const rawWhatsapp = profile?.whatsappNumber || CLIENT_INFO.whatsappNumber;
   const whatsappNumber = rawWhatsapp.replace(/[^0-9]/g, '');
   const phoneDisplay = profile?.contactPhone || profile?.whatsappNumber || CLIENT_INFO.phoneDisplay;
-  const email = profile?.contactEmail || CLIENT_INFO.email;
+  const rawEmail = (profile?.contactEmail || CLIENT_INFO.email || '').trim();
+  const email = rawEmail && rawEmail.toLowerCase() !== 'dstdeco@gmail.com'
+    ? rawEmail
+    : 'contact@classicaldecorid.com';
   const instagramUrl = profile?.socials?.instagramUrl || CLIENT_INFO.socials.instagramUrl;
   const facebookUrl = profile?.socials?.facebookUrl || CLIENT_INFO.socials.facebookUrl;
   const linkedinUrl = profile?.socials?.linkedinUrl || CLIENT_INFO.socials.linkedinUrl;
@@ -102,12 +106,6 @@ export default function App({ children }) {
                   </a>
                 </p>
                 <p className="flex items-center gap-3">
-                  <span className="w-7 h-7 rounded-full bg-brand-gold text-brand-charcoal flex items-center justify-center font-bold text-xs shrink-0">✉</span>
-                  <a href={`mailto:${CLIENT_INFO.secondaryEmail}`} className="hover:text-brand-gold transition font-medium">
-                    {CLIENT_INFO.secondaryEmail}
-                  </a>
-                </p>
-                <p className="flex items-center gap-3">
                   <span className="w-7 h-7 rounded-full bg-brand-gold text-brand-charcoal flex items-center justify-center font-bold text-xs shrink-0">IG</span>
                   <a href={instagramUrl} target="_blank" rel="noopener noreferrer" className="hover:text-brand-gold transition font-medium">
                     Instagram: {CLIENT_INFO.socials.instagramHandle}
@@ -144,7 +142,18 @@ export default function App({ children }) {
               </div>
             </div>
 
-            <div className="max-w-7xl mx-auto mt-12 pt-6 border-t border-stone-800/80 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-300 font-sans">
+            <div className="max-w-7xl mx-auto mt-10 pt-6 border-t border-stone-800/80 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-stone-300 font-sans">
+              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-brand-gold font-bold">Explore:</span>
+              <Link href="/product/spc-flooring" className="hover:text-brand-gold transition">SPC Flooring</Link>
+              <Link href="/product/lvt-flooring" className="hover:text-brand-gold transition">LVT Flooring</Link>
+              <Link href="/category/flooring-products" className="hover:text-brand-gold transition">Flooring Collection</Link>
+              <Link href="/category/wall-products" className="hover:text-brand-gold transition">Wall Panels</Link>
+              <Link href="/projects" className="hover:text-brand-gold transition">Portfolio</Link>
+              <Link href="/gallery" className="hover:text-brand-gold transition">Gallery</Link>
+              <Link href="/services" className="hover:text-brand-gold transition">Services</Link>
+            </div>
+
+            <div className="max-w-7xl mx-auto mt-6 pt-5 border-t border-stone-800/60 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-300 font-sans">
               <p>© {new Date().getFullYear()} {CLIENT_INFO.brandName} ({CLIENT_INFO.tradeName}). All rights reserved.</p>
               <p className="mt-2 sm:mt-0 font-medium text-stone-300">{CLIENT_INFO.tagline} • {CLIENT_INFO.location}</p>
             </div>

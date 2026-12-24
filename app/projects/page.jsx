@@ -9,7 +9,8 @@ export const metadata = {
   openGraph: {
     title: 'Portfolio & Projects | Classical Decor ID',
     description: 'Verified interior surface installations, villa claddings, and commercial architectural case studies across Dubai and UAE.',
-    url: `${SITE_URL}/projects`
+    url: `${SITE_URL}/projects`,
+    images: ['/assets/business-card-cream.jpeg']
   }
 };
 

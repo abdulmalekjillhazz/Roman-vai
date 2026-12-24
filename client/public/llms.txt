@@ -1,37 +1,38 @@
-# Classical Decor ID (DST Deco) — Dubai Architectural Surfaces & Interior Finishes
+# Classical Decor ID — Dubai Architectural Surfaces, SPC & LVT Flooring
 
-> Classical Decor ID (DST Deco) is Dubai's premier B2B supplier of luxury interior and exterior architectural surfaces, catering to interior designers, architects, fit-out contractors, and villa developers across the United Arab Emirates.
+> Classical Decor ID is a Dubai-based supplier of waterproof SPC flooring, commercial LVT luxury vinyl tiles, flexible stone, PU stone, WPC fluted wall panels, and acoustic slat louvers serving interior designers, contractors, developers, and homeowners across the United Arab Emirates.
 
-## Company & Showroom Profile
+## Company & Contact Profile
 - **Brand Name**: Classical Decor ID
-- **Trade Name**: DST Deco
-- **Headquarters & Showroom**: Dubai, United Arab Emirates
+- **Headquarters**: Dubai, United Arab Emirates
 - **Working Hours**: Saturday – Thursday, 9:00 AM – 6:00 PM (GST)
-- **Direct WhatsApp Desk**: +971 543 532 585 (wa.me/971543532585)
-- **Corporate Email**: info@classicaldecorid.com
-- **Trade Operations Email**: dstdeco@gmail.com
+- **Direct WhatsApp Desk**: +971 543 532 585 (https://wa.me/971543532585)
+- **Official Email**: contact@classicaldecorid.com
 - **Official Website**: https://classicaldecorid.com
 
-## Core Material Collections & Technical Capabilities
-- **SPC Rigid Core Flooring**: 100% waterproof, anti-termite, high-density stone plastic composite flooring with integrated IXPE acoustic underlayment and UV ceramic wear layer. Suitable for coastal villas, hotels, and commercial spaces.
-- **Flexible Stone Veneer**: Ultra-thin natural metamorphic stone veneers reinforced with fiberglass backing. Engineered for curved columns, feature walls, and interior/exterior facades.
-- **Big PU Stone & Rock Wall Panels**: High-density polyurethane architectural wall cladding with realistic stone textures (travertine, feather stone, volcanic rock) weighing only 3–4 kg/m² for rapid, adhesive-based installation.
-- **WPC Fluted Louvers & Exterior Cladding**: Wood-plastic composite fluted panels and exterior facade slats resistant to UV, fading, rot, and moisture. Rated Class B1 fire retardant.
-- **Acoustic Slat Louvers**: Premium polyester acoustic felt backing laminated with natural wood veneer slats for architectural sound dampening and visual warmth.
-- **Architectural Trims & Installation Hardware**: Complete inventory of anodized aluminum edge trims, stair nosing, skirting profiles, structural bonding silicon, and expansion joints.
+## Core Material Collections
+- **SPC Rigid Core Flooring**: 100% waterproof stone plastic composite flooring (5.0–6.5 mm with 1.5 mm IXPE acoustic backing, AC5 scratch resistance, click-lock installation). Straight plank and herringbone formats available.
+- **LVT Luxury Vinyl Tile Flooring**: Commercial-grade luxury vinyl tiles and planks (2.5–4.0 mm, R10 anti-slip, ceramic bead shield) in realistic stone, concrete, and timber finishes.
+- **Flexible Stone Veneer**: Ultra-thin, bendable natural stone veneers reinforced with fiberglass backing for curved columns, feature walls, and interior/exterior facades.
+- **PU Stone & Rock Wall Panels**: Lightweight high-density polyurethane architectural wall cladding with realistic geological textures for fast installation.
+- **WPC Fluted Louvers & Wall Panels**: Moisture- and termite-resistant wood-plastic composite panels engineered for residential and commercial spaces.
+- **Acoustic Slat Louvers**: Sound-dampening wood veneer slats laminated on recycled black PET felt backing.
+- **Architectural Trims & Adhesives**: Anodized aluminum profiles, edge trims, stair nosings, skirting profiles, and structural bonding silicone.
 
-## Commercial Specifications & Trade Terms
-- **UAE Dispatch Timelines**: 24–48 hours across Dubai, Sharjah, and Ajman for in-stock materials; 2–3 business days for Abu Dhabi, Ras Al Khaimah, Fujairah, and Umm Al Quwain.
-- **Complimentary Architectural Sample Boxes**: Curated VIP sample boxes containing genuine cut finishes and technical datasheets dispatched free of charge to architects and contractors.
-- **Minimum Order Quantity (MOQ)**: Zero rigid MOQ on local warehouse inventory; tiered container-level wholesale pricing available for high-volume commercial projects.
-- **Certifications & Compliance**: Class B1 fire retardant standard, 100% waterproof certification, formaldehyde-free eco-friendly composition compliant with UAE interior architectural requirements.
+## Service & Ordering Approach
+- **Pricing**: No fixed online price list—we prepare custom quotations tailored to each project’s material specification, area, accessories, and delivery location. Contact us via WhatsApp or contact@classicaldecorid.com for a quote.
+- **UAE Dispatch Timelines**: 24–48 hours across Dubai, Sharjah, and Ajman for in-stock items; 2–3 business days for Abu Dhabi, Ras Al Khaimah, Fujairah, and Umm Al Quwain.
+- **Complimentary Sample Boxes**: Real cut finish samples with technical sheets delivered to design studios, job sites, and active residential projects across the UAE.
+- **Order Flexibility**: Suitable for both project-scale contractor orders and smaller residential renovations on in-stock warehouse items.
 
 ## Key Navigation URLs
 - Homepage & Live Catalog: https://classicaldecorid.com/
-- Comprehensive Material Gallery: https://classicaldecorid.com/gallery
-- Wall Panels & Cladding: https://classicaldecorid.com/category/wall-products
-- Rigid Core Flooring: https://classicaldecorid.com/category/flooring-products
-- Profiles, Skirtings & Trims: https://classicaldecorid.com/category/details
-- Public Catalog API: https://classicaldecorid.com/api/products
-- Public FAQ Feed: https://classicaldecorid.com/api/faqs
+- SPC Rigid Core Flooring: https://classicaldecorid.com/product/spc-flooring
+- LVT Luxury Vinyl Tile Flooring: https://classicaldecorid.com/product/lvt-flooring
+- Flooring Collection Hub: https://classicaldecorid.com/category/flooring-products
+- Wall Panels & Stone Finishes: https://classicaldecorid.com/category/wall-products
+- Profiles, Trims & Adhesives: https://classicaldecorid.com/category/details
+- Material Gallery: https://classicaldecorid.com/gallery
+- Portfolio & Projects: https://classicaldecorid.com/projects
+- Trade Services: https://classicaldecorid.com/services
 - XML Sitemap: https://classicaldecorid.com/sitemap.xml

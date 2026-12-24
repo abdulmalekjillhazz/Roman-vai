@@ -80,7 +80,7 @@ app.get('/api/health', (req, res) => {
   res.json({
     status: 'ok',
     brand: 'Classical Decor ID (classicaldecorid)',
-    email: 'info@classicaldecorid.com',
+    email: 'contact@classicaldecorid.com',
     whatsapp: '+971 543 532 585'
   });
 });

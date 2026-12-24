@@ -1,44 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { ChevronDown, HelpCircle, MessageCircle, Sparkles } from 'lucide-react';
 import { CLIENT_INFO } from '../../config/clientInfo.js';
+import { SHARED_SERVICE_FAQS } from '../../config/seoContent.js';
 
-const FALLBACK_FAQS = [
-  {
-    _id: 'fallback-1',
-    question: 'What are your delivery timelines across Dubai and the UAE?',
-    answer: 'In-stock materials are delivered within 24 to 48 hours across Dubai, Sharjah, and Ajman. Deliveries to Abu Dhabi, Ras Al Khaimah, Fujairah, and Umm Al Quwain are completed within 2 to 3 business days. Urgent same-day site dispatches and coordinated crane offloading for large commercial projects can also be arranged upon request.',
-    order: 1,
-    isActive: true
-  },
-  {
-    _id: 'fallback-2',
-    question: 'Can interior designers and contractors request physical material sample boxes?',
-    answer: 'Yes, we provide complimentary VIP architectural sample boxes for registered interior designers, consultants, and contractors. Each box includes genuine cut samples of our SPC flooring, flexible stone veneers, PU rock panels, and WPC fluted louvers alongside full technical specification sheets, delivered to your office or job site within 24 to 48 hours.',
-    order: 2,
-    isActive: true
-  },
-  {
-    _id: 'fallback-3',
-    question: 'What is the Minimum Order Quantity (MOQ) for wholesale trade supply?',
-    answer: 'There is zero minimum order quantity on in-stock warehouse inventory—you can purchase from a single box or panel up to full 20ft/40ft container volumes. Tiered wholesale contractor discounts apply automatically for full-pallet and multi-unit villa project volumes.',
-    order: 3,
-    isActive: true
-  },
-  {
-    _id: 'fallback-4',
-    question: 'Are Classical Decor ID materials certified waterproof and fire retardant for UAE codes?',
-    answer: 'Yes, our SPC rigid core flooring is 100% waterproof, termite-proof, and rated for high-humidity coastal environments. Our WPC cladding and PU stone panels feature Class B1 fire-retardant certification, non-toxic eco formulations, and full compliance with UAE building interior safety requirements.',
-    order: 4,
-    isActive: true
-  },
-  {
-    _id: 'fallback-5',
-    question: 'Do you supply matching installation trims, profiles, and adhesives?',
-    answer: 'Yes, we stock comprehensive collections of color-matched aluminum edge trims, skirting boards, stair nosing, structural bonding silicon, and expansion profiles designed specifically for seamless installation with our surfaces.',
-    order: 5,
-    isActive: true
-  }
-];
+const FALLBACK_FAQS = SHARED_SERVICE_FAQS;
 
 export default function FAQSection({ onOpenQuote, onFaqsLoaded }) {
   const [faqs, setFaqs] = useState(FALLBACK_FAQS);
@@ -88,7 +53,7 @@ export default function FAQSection({ onOpenQuote, onFaqsLoaded }) {
             Frequently asked questions.
           </h2>
           <p className="mt-3 max-w-2xl text-xs sm:text-sm text-stone-600 leading-relaxed">
-            Essential specifications, delivery timelines, fire ratings, and contractor support for our UAE interior and exterior architectural surface collections.
+            Straightforward answers about SPC and LVT flooring, free sample boxes, UAE delivery, and how to get a personalized quote for your project.
           </p>
         </div>
 
@@ -159,10 +124,10 @@ export default function FAQSection({ onOpenQuote, onFaqsLoaded }) {
             </div>
             <div>
               <h4 className="font-display text-xs sm:text-sm font-bold text-stone-900">
-                Have a customized project inquiry or material requirement?
+                Not sure which material or finish fits your space?
               </h4>
               <p className="text-[11px] text-stone-500 mt-0.5">
-                Our Dubai technical desk assists interior architects, designers and contractors with tailored pricing.
+                Message our Dubai team on WhatsApp or email contact@classicaldecorid.com for friendly advice, free samples, and a tailored quote.
               </p>
             </div>
           </div>
