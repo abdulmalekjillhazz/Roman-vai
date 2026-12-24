@@ -71,7 +71,7 @@ export const PRODUCT_SEO_CONTENT = {
   'spc-flooring': {
     metaTitle: 'SPC Flooring Dubai & UAE | Waterproof Rigid Core | Classical Decor ID',
     metaDescription:
-      'Explore 100% waterproof SPC rigid core flooring in Dubai and across the UAE. Built-in IXPE backing, AC5 scratch resistance, and click-lock fit. Request free samples & a custom quote.',
+      '100% waterproof SPC rigid core flooring in Dubai & UAE. Built-in IXPE backing, AC5 scratch shield & click-lock fit. Ask for free samples & a quote.',
     h1: 'SPC Rigid Core Flooring in Dubai, UAE',
     eyebrow: 'Waterproof Flooring · Straight Plank & Herringbone',
     lead:
@@ -152,7 +152,7 @@ export const PRODUCT_SEO_CONTENT = {
   'lvt-flooring': {
     metaTitle: 'LVT Flooring Dubai | Luxury Vinyl Tiles & Planks | Classical Decor ID',
     metaDescription:
-      'Discover high-traffic LVT luxury vinyl tile flooring in Dubai & UAE. Stone, concrete, and wood finishes with R10 anti-slip safety. Request free samples & a custom quote.',
+      'Commercial LVT luxury vinyl tiles in Dubai & UAE. Stone, concrete & wood finishes with R10 anti-slip safety. Request free samples & a custom quote.',
     h1: 'LVT Luxury Vinyl Tile Flooring in Dubai, UAE',
     eyebrow: 'Quiet Comfort · Stone, Concrete & Timber Finishes',
     lead:
@@ -236,7 +236,7 @@ export const CATEGORY_SEO_CONTENT = {
     name: 'Flooring Collections',
     metaTitle: 'SPC & LVT Flooring Suppliers in Dubai, UAE | Classical Decor ID',
     metaDescription:
-      'Browse waterproof SPC rigid core flooring and commercial LVT luxury vinyl tiles in Dubai & UAE. Request free architectural sample boxes and custom project quotes.',
+      'Browse waterproof SPC flooring and commercial LVT luxury vinyl tiles in Dubai & UAE. Contact us for complimentary samples and custom project quotes.',
     h1: 'SPC & LVT Flooring in Dubai, UAE',
     intro:
       'Whether you need rigid waterproof SPC planks for a busy villa or quiet, R10 anti-slip LVT tiles for a hotel or office, our flooring range is curated for real UAE living. Compare the finishes below or talk to our team for free samples and tailored quotations.'

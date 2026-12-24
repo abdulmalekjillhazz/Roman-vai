@@ -44,7 +44,7 @@ export const metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://classicaldecorid.com'),
   title: 'Classical Decor ID | SPC & LVT Flooring and Interior Materials in Dubai',
   description:
-    'Dubai supplier of waterproof SPC flooring, commercial LVT tiles, flexible stone, PU stone, and WPC wall panels across the UAE. Request free sample boxes and a tailored quote.',
+    'Dubai supplier of waterproof SPC flooring, LVT vinyl tiles, flexible stone & WPC wall panels across the UAE. Request free samples and a tailored quote.',
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },

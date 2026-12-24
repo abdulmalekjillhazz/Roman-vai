@@ -3,13 +3,17 @@ import ServicesClient from './ServicesClient.jsx';
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://classicaldecorid.com';
 
 export const metadata = {
-  title: 'Services | Classical Decor ID',
-  description: 'Specialized commercial and residential architectural surface supply, consultation, and sampling solutions in Dubai and UAE.',
+  title: 'Architectural & Flooring Services Dubai | Classical Decor ID',
+  description: 'SPC & LVT flooring guidance, complimentary sample box delivery, wall finish supply, and tailored project quotes across Dubai and the UAE.',
   alternates: { canonical: `${SITE_URL}/services` },
   openGraph: {
-    title: 'Services | Classical Decor ID',
-    description: 'Specialized commercial and residential architectural surface supply, consultation, and sampling solutions in Dubai and UAE.',
-    url: `${SITE_URL}/services`
+    title: 'Architectural & Flooring Services Dubai | Classical Decor ID',
+    description: 'SPC & LVT flooring guidance, complimentary sample box delivery, wall finish supply, and tailored project quotes across Dubai and the UAE.',
+    url: `${SITE_URL}/services`,
+    images: ['/assets/business-card-cream.jpeg']
+  },
+  twitter: {
+    card: 'summary_large_image'
   }
 };
 

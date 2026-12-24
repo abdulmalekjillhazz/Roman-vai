@@ -5,7 +5,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://classicaldecorid.c
 export const metadata = {
   title: 'Architectural Material Gallery | SPC, LVT & Stone Finishes Dubai',
   description:
-    'Browse real textures and finishes across SPC flooring, LVT tiles, flexible stone, PU rock panels, and WPC fluted walls. Request free physical samples across Dubai & UAE.',
+    'Explore SPC flooring, LVT tiles, flexible stone, PU stone & WPC wall panel finishes. Request complimentary physical samples across Dubai & the UAE.',
   alternates: {
     canonical: `${SITE_URL}/gallery`
   },

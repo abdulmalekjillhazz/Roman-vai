@@ -210,7 +210,11 @@ export default function HomePage({ onOpenQuote, categorySlug }) {
         <div className="mb-5 flex items-center justify-between border-y border-stone-200/70 py-3 text-xs font-medium text-stone-500 sm:mb-6">
           <div className="flex items-center gap-1.5">
             <SlidersHorizontal size={14} className="text-brand-bronzeDark" />
-            <span className="font-semibold text-stone-700">Official Material Collections</span>
+            {categorySlug ? (
+              <h2 className="text-xs font-semibold text-stone-700">Browse Collection Finishes</h2>
+            ) : (
+              <span className="font-semibold text-stone-700">Official Material Collections</span>
+            )}
           </div>
           <span className="hidden font-mono text-[9px] uppercase tracking-[0.18em] text-stone-400 sm:inline">Specify with confidence</span>
         </div>

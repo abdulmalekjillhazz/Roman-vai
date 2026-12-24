@@ -4,7 +4,7 @@ import { SHARED_SERVICE_FAQS, SITE_URL } from '../src/config/seoContent.js';
 export const metadata = {
   title: 'Classical Decor ID | SPC & LVT Flooring and Interior Materials in Dubai',
   description:
-    'Dubai supplier of waterproof SPC flooring, commercial LVT tiles, flexible stone, PU stone, and WPC wall panels across the UAE. Request free sample boxes and a tailored quote.',
+    'Dubai supplier of waterproof SPC flooring, LVT vinyl tiles, flexible stone & WPC wall panels across the UAE. Request free samples and a tailored quote.',
   alternates: {
     canonical: `${SITE_URL}/`
   },

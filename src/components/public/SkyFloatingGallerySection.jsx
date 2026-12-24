@@ -217,6 +217,7 @@ export default function SkyFloatingGallerySection({ onOpenQuote, initialProjects
     >
       {/* 2. SECTION HEADER & FILTER BAR */}
       <div className={`relative z-10 ${embedded ? '' : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'} mb-4 sm:mb-6`}>
+        {embedded && <h2 className="sr-only">Completed Architectural Installations</h2>}
         {!embedded && (
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-8 mb-5 sm:mb-8">
             <div>
