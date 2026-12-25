@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, Phone, Sparkles, X } from 'lucide-react';
+import { Globe, Menu, Phone, Sparkles, X } from 'lucide-react';
 import { CLIENT_INFO } from '../../config/clientInfo.js';
 import { HouseMonogram } from './BrandLogo.jsx';
 
@@ -13,6 +13,17 @@ export default function Navbar({ onOpenQuote }) {
   // Check if we are on the homepage over the full-screen hero
   const isHome = pathname === '/';
   const isTransparent = isHome && !isScrolled;
+  const isArabic = pathname?.startsWith('/ar');
+
+  const switchHref = (() => {
+    if (pathname === '/ar/spc-flooring-dubai') return '/product/spc-flooring';
+    if (pathname === '/ar/lvt-flooring-dubai') return '/product/lvt-flooring';
+    if (isArabic) return '/';
+    if (pathname === '/product/lvt-flooring') return '/ar/lvt-flooring-dubai';
+    return '/ar/spc-flooring-dubai';
+  })();
+  const switchLabel = isArabic ? 'English' : 'العربية';
+  const switchTitle = isArabic ? 'Switch to English' : 'التبديل إلى العربية (UAE)';
 
   useEffect(() => {
     const handleScroll = () => {
@@ -90,6 +101,23 @@ export default function Navbar({ onOpenQuote }) {
             Portfolio
           </Link>
 
+          {/* Language Switcher (EN / العربية) */}
+          <Link
+            href={switchHref}
+            hrefLang={isArabic ? 'en-AE' : 'ar-AE'}
+            lang={isArabic ? 'en' : 'ar'}
+            title={switchTitle}
+            aria-label={switchTitle}
+            className={`inline-flex min-h-10 sm:min-h-11 items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-[11px] font-semibold backdrop-blur-md transition-all active:scale-95 sm:px-3.5 sm:text-xs ${
+              isTransparent
+                ? 'border border-[#E5A924]/50 bg-stone-950/60 text-[#F4C45A] shadow-sm hover:border-[#E5A924] hover:bg-stone-900/80'
+                : 'border border-amber-400/70 bg-amber-50/90 text-amber-950 shadow-xs hover:border-[#E5A924] hover:bg-amber-100'
+            }`}
+          >
+            <Globe className="h-3.5 w-3.5 shrink-0" />
+            <span>{switchLabel}</span>
+          </Link>
+
           {/* Contact Scroll Shortcut */}
           <button
             type="button"
@@ -136,6 +164,19 @@ export default function Navbar({ onOpenQuote }) {
 
         {/* Compact mobile actions: keep the header calm while preserving every key action. */}
         <div className="flex items-center gap-1.5 sm:hidden">
+          <Link
+            href={switchHref}
+            hrefLang={isArabic ? 'en-AE' : 'ar-AE'}
+            lang={isArabic ? 'en' : 'ar'}
+            aria-label={switchTitle}
+            className={`inline-flex h-10 items-center justify-center gap-1 rounded-xl border px-2.5 text-[11px] font-bold transition active:scale-95 ${
+              isTransparent
+                ? 'border-[#E5A924]/50 bg-stone-950/60 text-[#F4C45A]'
+                : 'border-amber-400/70 bg-amber-50 text-amber-950'
+            }`}
+          >
+            <span>{isArabic ? 'EN' : 'عربي'}</span>
+          </Link>
           <a
             href={`tel:+${CLIENT_INFO.whatsappNumber.replace(/\D/g, '')}`}
             aria-label="Call Classical Decor ID"
@@ -174,6 +215,16 @@ export default function Navbar({ onOpenQuote }) {
               <p className="mt-1 text-xs text-stone-500">Architectural surfaces · Dubai & UAE</p>
             </div>
             <Link href="/projects" className="mobile-nav-item mt-2 flex min-h-12 items-center rounded-xl px-3 text-sm font-semibold">Portfolio</Link>
+            <Link href="/guides" className="mobile-nav-item flex min-h-12 items-center rounded-xl px-3 text-sm font-semibold">Flooring Guides</Link>
+            <Link
+              href={switchHref}
+              hrefLang={isArabic ? 'en-AE' : 'ar-AE'}
+              lang={isArabic ? 'en' : 'ar'}
+              className="mobile-nav-item flex min-h-12 items-center justify-between rounded-xl px-3 text-sm font-semibold text-amber-900"
+            >
+              <span>{switchLabel}</span>
+              <Globe className="h-4 w-4 text-amber-700" />
+            </Link>
             <button type="button" onClick={() => { onOpenQuote?.('VIP Material Sample Box Request'); setIsMenuOpen(false); }} className="mobile-nav-item flex min-h-12 w-full items-center rounded-xl px-3 text-left text-sm font-semibold">Request sample box</button>
             <button type="button" onClick={jumpToContact} className="mobile-nav-item flex min-h-12 w-full items-center rounded-xl px-3 text-left text-sm font-semibold">Contact trade desk</button>
           </div>
