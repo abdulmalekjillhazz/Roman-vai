@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { ArrowRight, CheckCircle2, ChevronRight, Mail, MessageCircle } from 'lucide-react';
 import AppShell from '../../../src/App.jsx';
 import FlooringAreaEstimator from '../../../src/components/public/FlooringAreaEstimator.jsx';
+import PrintSpecButton from '../../../src/components/public/PrintSpecButton.jsx';
+import PrintableSpecHeader from '../../../src/components/public/PrintableSpecHeader.jsx';
 import {
   HERRINGBONE_IMAGES,
   HERRINGBONE_SPC_CONTENT,
@@ -20,10 +22,11 @@ export default function HerringboneClient() {
   return (
     <AppShell>
       {(onOpenQuote) => (
-        <div className="bg-brand-cream min-h-screen py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
+        <div className="bg-brand-cream min-h-screen py-10 sm:py-14 px-4 sm:px-6 lg:px-8 print:bg-white print:py-0 print:px-0">
           <div className="max-w-7xl mx-auto space-y-12">
+            <PrintableSpecHeader sku="SPC-HERRINGBONE-AB" />
             <div>
-              <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-2 text-xs text-stone-500">
+              <nav aria-label="Breadcrumb" className="print:hidden mb-5 flex flex-wrap items-center gap-2 text-xs text-stone-500">
                 <Link href="/" className="hover:text-stone-900">Home</Link>
                 <ChevronRight className="w-3.5 h-3.5" />
                 <Link href="/product/spc-flooring" className="hover:text-stone-900">SPC Flooring</Link>
@@ -52,7 +55,7 @@ export default function HerringboneClient() {
                     ))}
                   </dl>
 
-                  <div className="mt-6 flex flex-wrap gap-3">
+                  <div className="print:hidden mt-6 flex flex-wrap gap-3">
                     <button
                       type="button"
                       onClick={() => onOpenQuote?.('Herringbone SPC Flooring — Sample & Quote')}
@@ -69,6 +72,7 @@ export default function HerringboneClient() {
                       <MessageCircle className="w-4 h-4" />
                       WhatsApp Desk
                     </a>
+                    <PrintSpecButton />
                   </div>
                 </div>
 

@@ -5,6 +5,8 @@ import { ArrowRight, Mail, MessageCircle } from 'lucide-react';
 import FallbackImage from '../components/public/FallbackImage.jsx';
 import OfficialArchiveVaultCard from '../components/public/OfficialArchiveVaultCard.jsx';
 import FlooringAreaEstimator from '../components/public/FlooringAreaEstimator.jsx';
+import PrintSpecButton from '../components/public/PrintSpecButton.jsx';
+import PrintableSpecHeader from '../components/public/PrintableSpecHeader.jsx';
 import { getWhatsAppInquiryLink } from '../utils/whatsappHelper.js';
 import { OFFICIAL_EMAIL, PRODUCT_SEO_CONTENT } from '../config/seoContent.js';
 import cloudCatalog from '../../data/products_cloudinary.json';
@@ -93,10 +95,11 @@ export default function ProductDetailPage({ onOpenQuote, slug, initialProduct = 
   const mailLink = `mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent(`Sample & Quotation Inquiry — ${product.name}`)}`;
 
   return (
-    <div className="bg-brand-cream min-h-screen py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
+    <div className="bg-brand-cream min-h-screen py-10 sm:py-14 px-4 sm:px-6 lg:px-8 print:bg-white print:py-0 print:px-0">
       <div className="max-w-6xl mx-auto">
+        <PrintableSpecHeader sku={sku} />
         {/* Breadcrumb Navigation */}
-        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs font-sans text-brand-muted mb-6">
+        <nav aria-label="Breadcrumb" className="print:hidden flex flex-wrap items-center gap-2 text-xs font-sans text-brand-muted mb-6">
           <Link href="/" className="hover:text-brand-charcoal transition">Home</Link>
           <span>/</span>
           <Link href={`/category/${product.category || 'flooring-products'}`} className="hover:text-brand-charcoal transition capitalize">
@@ -231,7 +234,7 @@ export default function ProductDetailPage({ onOpenQuote, slug, initialProduct = 
               </p>
             </div>
 
-            <div className="mt-6 grid grid-cols-1 gap-3 pt-2 sm:grid-cols-2">
+            <div className="print:hidden mt-6 grid grid-cols-1 gap-3 pt-2 sm:grid-cols-2">
               <button
                 type="button"
                 onClick={() => onOpenQuote?.(`${product.name} (SKU: ${sku})`)}
@@ -248,6 +251,7 @@ export default function ProductDetailPage({ onOpenQuote, slug, initialProduct = 
                 <MessageCircle className="w-4 h-4" />
                 <span>Chat on WhatsApp</span>
               </a>
+              <PrintSpecButton className="sm:col-span-2 w-full py-3" />
             </div>
           </div>
         </div>

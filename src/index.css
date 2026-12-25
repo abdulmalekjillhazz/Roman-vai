@@ -585,6 +585,50 @@
   will-change: transform;
 }
 
+/* ==========================================================================
+   10. ARCHITECTURAL SPECIFICATION PRINT / SAVE-AS-PDF STYLESHEET
+   ========================================================================== */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 12mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #141414 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  header,
+  footer,
+  #contact,
+  .floating-whatsapp-btn,
+  .heavy-vault-card,
+  #area-estimator,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  main {
+    padding-top: 0 !important;
+  }
+
+  article,
+  section,
+  table,
+  dl {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  a {
+    color: #141414 !important;
+    text-decoration: none !important;
+  }
+}
+
 
 
 
