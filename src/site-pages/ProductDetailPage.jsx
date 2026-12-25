@@ -4,6 +4,7 @@ import axios from 'axios';
 import { ArrowRight, Mail, MessageCircle } from 'lucide-react';
 import FallbackImage from '../components/public/FallbackImage.jsx';
 import OfficialArchiveVaultCard from '../components/public/OfficialArchiveVaultCard.jsx';
+import FlooringAreaEstimator from '../components/public/FlooringAreaEstimator.jsx';
 import { getWhatsAppInquiryLink } from '../utils/whatsappHelper.js';
 import { OFFICIAL_EMAIL, PRODUCT_SEO_CONTENT } from '../config/seoContent.js';
 import cloudCatalog from '../../data/products_cloudinary.json';
@@ -354,6 +355,39 @@ export default function ProductDetailPage({ onOpenQuote, slug, initialProduct = 
                 </div>
               </section>
             </article>
+
+            {/* Interactive Zero-Price Area Estimator for SPC & LVT */}
+            {(product.slug === 'spc-flooring' || product.slug === 'lvt-flooring') && (
+              <FlooringAreaEstimator
+                defaultMaterial={product.slug === 'lvt-flooring' ? 'lvt' : 'spc-straight'}
+                onOpenQuote={onOpenQuote}
+              />
+            )}
+
+            {/* Quick Cluster Links for Topical Authority */}
+            {(product.slug === 'spc-flooring' || product.slug === 'lvt-flooring') && (
+              <div className="rounded-3xl border border-brand-sand bg-white p-6 shadow-xs">
+                <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-amber-800">
+                  Helpful UAE Guides &amp; Regions
+                </span>
+                <div className="mt-3 flex flex-wrap gap-2 text-xs">
+                  <Link href="/spc-flooring/herringbone" className="rounded-xl border border-brand-sand bg-brand-cream px-3.5 py-2 font-semibold hover:border-[#E5A924]">Herringbone SPC Dubai</Link>
+                  <Link href="/guides/spc-vs-lvt-flooring-uae" className="rounded-xl border border-brand-sand bg-brand-cream px-3.5 py-2 font-semibold hover:border-[#E5A924]">SPC vs LVT UAE</Link>
+                  <Link href="/guides/spc-flooring-over-existing-tiles-dubai" className="rounded-xl border border-brand-sand bg-brand-cream px-3.5 py-2 font-semibold hover:border-[#E5A924]">Install Over Tiles</Link>
+                  <Link href="/guides/lvt-glue-down-vs-click-lock-uae" className="rounded-xl border border-brand-sand bg-brand-cream px-3.5 py-2 font-semibold hover:border-[#E5A924]">LVT Glue-Down vs Click</Link>
+                  <Link href="/guides/what-affects-flooring-quote-uae" className="rounded-xl border border-brand-sand bg-brand-cream px-3.5 py-2 font-semibold hover:border-[#E5A924]">What Affects a Quote?</Link>
+                  <Link href="/flooring/abu-dhabi" className="rounded-xl border border-brand-sand bg-white px-3.5 py-2 font-semibold hover:border-[#E5A924]">Abu Dhabi</Link>
+                  <Link href="/flooring/sharjah" className="rounded-xl border border-brand-sand bg-white px-3.5 py-2 font-semibold hover:border-[#E5A924]">Sharjah</Link>
+                  <Link href="/flooring/ajman" className="rounded-xl border border-brand-sand bg-white px-3.5 py-2 font-semibold hover:border-[#E5A924]">Ajman</Link>
+                  <Link
+                    href={product.slug === 'spc-flooring' ? '/ar/spc-flooring-dubai' : '/ar/lvt-flooring-dubai'}
+                    className="rounded-xl border border-amber-400/60 bg-amber-50 px-3.5 py-2 font-bold text-amber-950 hover:bg-amber-100"
+                  >
+                    {product.slug === 'spc-flooring' ? 'العربية: أرضيات SPC دبي' : 'العربية: أرضيات LVT دبي'}
+                  </Link>
+                </div>
+              </div>
+            )}
 
             {/* Product-Specific Humanized FAQs */}
             {seoCopy.faqs?.length > 0 && (

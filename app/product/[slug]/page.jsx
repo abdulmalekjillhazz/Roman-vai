@@ -40,18 +40,35 @@ export async function generateMetadata({ params }) {
     seoCopy?.metaDescription ||
     `${product.description?.slice(0, 130) || product.name}. Contact Classical Decor ID in Dubai for free samples and a tailored quote.`;
   const ogImage = product.thumbnail || product.images?.[0] || '/assets/business-card-cream.jpeg';
+  const arAlternate =
+    product.slug === 'spc-flooring'
+      ? `${SITE_URL}/ar/spc-flooring-dubai`
+      : product.slug === 'lvt-flooring'
+      ? `${SITE_URL}/ar/lvt-flooring-dubai`
+      : null;
 
   return {
     title,
     description,
-    alternates: { canonical: `${SITE_URL}/product/${product.slug}` },
+    alternates: {
+      canonical: `${SITE_URL}/product/${product.slug}`,
+      ...(arAlternate
+        ? {
+            languages: {
+              'en-AE': `${SITE_URL}/product/${product.slug}`,
+              'ar-AE': arAlternate
+            }
+          }
+        : {})
+    },
     openGraph: {
       title,
       description,
       url: `${SITE_URL}/product/${product.slug}`,
       type: 'website',
       images: [ogImage]
-    }
+    },
+    twitter: { card: 'summary_large_image' }
   };
 }
 

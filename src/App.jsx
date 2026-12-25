@@ -142,12 +142,18 @@ export default function App({ children }) {
               </div>
             </div>
 
-            <div className="max-w-7xl mx-auto mt-10 pt-6 border-t border-stone-800/80 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-stone-300 font-sans">
+            <div className="max-w-7xl mx-auto mt-10 pt-6 border-t border-stone-800/80 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-stone-300 font-sans">
               <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-brand-gold font-bold">Explore:</span>
               <Link href="/product/spc-flooring" className="hover:text-brand-gold transition">SPC Flooring</Link>
+              <Link href="/spc-flooring/herringbone" className="hover:text-brand-gold transition">Herringbone SPC</Link>
               <Link href="/product/lvt-flooring" className="hover:text-brand-gold transition">LVT Flooring</Link>
-              <Link href="/category/flooring-products" className="hover:text-brand-gold transition">Flooring Collection</Link>
-              <Link href="/category/wall-products" className="hover:text-brand-gold transition">Wall Panels</Link>
+              <Link href="/category/flooring-products" className="hover:text-brand-gold transition">Flooring Hub</Link>
+              <Link href="/guides" className="hover:text-brand-gold transition">Guides</Link>
+              <Link href="/flooring/abu-dhabi" className="hover:text-brand-gold transition">Abu Dhabi</Link>
+              <Link href="/flooring/sharjah" className="hover:text-brand-gold transition">Sharjah</Link>
+              <Link href="/flooring/ajman" className="hover:text-brand-gold transition">Ajman</Link>
+              <Link href="/ar/spc-flooring-dubai" className="hover:text-brand-gold transition">أرضيات SPC</Link>
+              <Link href="/ar/lvt-flooring-dubai" className="hover:text-brand-gold transition">أرضيات LVT</Link>
               <Link href="/projects" className="hover:text-brand-gold transition">Portfolio</Link>
               <Link href="/gallery" className="hover:text-brand-gold transition">Gallery</Link>
               <Link href="/services" className="hover:text-brand-gold transition">Services</Link>
