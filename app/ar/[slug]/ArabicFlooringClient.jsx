@@ -1,16 +1,27 @@
 'use client';
 
+import { useEffect } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Mail, MessageCircle, Phone } from 'lucide-react';
+import { ArrowLeft, Mail, MessageCircle, Phone, Star } from 'lucide-react';
 import AppShell from '../../../src/App.jsx';
+import FallbackImage from '../../../src/components/public/FallbackImage.jsx';
 import FlooringAreaEstimator from '../../../src/components/public/FlooringAreaEstimator.jsx';
 import { OFFICIAL_EMAIL, OFFICIAL_PHONE, OFFICIAL_WHATSAPP } from '../../../src/config/flooringCluster.js';
 
-export default function ArabicFlooringClient({ data }) {
+export default function ArabicFlooringClient({ data, reviewsSummary = null }) {
   const isSpc = data.slug.includes('spc');
   const waHref = `https://wa.me/${OFFICIAL_WHATSAPP}?text=${encodeURIComponent(
     `مرحباً Classical Decor ID، أرغب في عينات مجانية وعرض سعر مخصص لـ ${data.h1}.`
   )}`;
+
+  // Sync document lang attribute on Arabic pages without flipping global header/footer direction.
+  useEffect(() => {
+    const prevLang = document.documentElement.lang;
+    document.documentElement.lang = 'ar';
+    return () => {
+      document.documentElement.lang = prevLang || 'en';
+    };
+  }, []);
 
   return (
     <AppShell>
@@ -23,9 +34,17 @@ export default function ArabicFlooringClient({ data }) {
         >
           <div className="max-w-6xl mx-auto space-y-10">
             <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
-              <Link href="/" className="text-stone-600 hover:text-stone-900 font-semibold">
-                الرئيسية · Classical Decor ID
-              </Link>
+              <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-stone-600">
+                <Link href="/" className="hover:text-stone-900 font-semibold">
+                  الرئيسية
+                </Link>
+                <span aria-hidden="true">/</span>
+                <Link href="/category/flooring-products" className="hover:text-stone-900 font-semibold">
+                  الأرضيات
+                </Link>
+                <span aria-hidden="true">/</span>
+                <span className="font-semibold text-stone-900">{isSpc ? 'أرضيات SPC دبي' : 'أرضيات LVT الإمارات'}</span>
+              </nav>
               <Link
                 href={data.alternateEn}
                 hrefLang="en-AE"
@@ -47,6 +66,14 @@ export default function ArabicFlooringClient({ data }) {
                 <p className="mt-4 text-sm sm:text-base text-stone-600 leading-[1.9]">
                   {data.lead}
                 </p>
+
+                {reviewsSummary?.reviewCount > 0 && (
+                  <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-amber-300/70 bg-amber-50/70 px-3.5 py-1.5 text-xs font-semibold text-amber-950">
+                    <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                    <span>{reviewsSummary.ratingValue} / 5</span>
+                    <span className="text-stone-500">({reviewsSummary.reviewCount} تقييم موثق)</span>
+                  </div>
+                )}
 
                 {data.specs?.length > 0 && (
                   <dl className="mt-6 rounded-2xl border border-brand-sand bg-brand-cream/60 p-4 sm:p-5 space-y-2 text-xs sm:text-[13px]">
@@ -82,7 +109,17 @@ export default function ArabicFlooringClient({ data }) {
               </div>
 
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-stone-100 border border-brand-sand/70">
-                <img src={data.heroImage} alt={data.heroAlt} className="h-full w-full object-cover" />
+                <FallbackImage
+                  src={data.heroImage}
+                  alt={data.heroAlt}
+                  width={1200}
+                  height={900}
+                  cloudinaryWidth={1200}
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
+                  className="h-full w-full object-cover"
+                />
               </div>
             </div>
 
@@ -94,6 +131,68 @@ export default function ArabicFlooringClient({ data }) {
                 </div>
               ))}
             </div>
+
+            {(data.sections?.length > 0 || data.comparison) && (
+              <article className="rounded-3xl border border-brand-sand bg-white p-6 sm:p-10 shadow-xs space-y-8">
+                {data.sections?.map((section, idx) => (
+                  <section key={idx} className="max-w-4xl">
+                    <h2 className="text-2xl sm:text-3xl font-bold text-stone-900 leading-snug">
+                      {section.heading}
+                    </h2>
+                    {section.paragraphs?.map((para, pIdx) => (
+                      <p key={pIdx} className="mt-3 text-sm sm:text-[15px] text-stone-600 leading-[1.95]">
+                        {para}
+                      </p>
+                    ))}
+                    {section.bullets?.length > 0 && (
+                      <ul className="mt-4 space-y-2.5 text-sm text-stone-700">
+                        {section.bullets.map((bullet, bIdx) => (
+                          <li key={bIdx} className="flex items-start gap-2.5">
+                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#E5A924]" />
+                            <span className="leading-[1.85]">{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </section>
+                ))}
+
+                {data.comparison && (
+                  <section className="pt-6 border-t border-brand-sand/70">
+                    <h2 className="text-2xl sm:text-3xl font-bold text-stone-900 leading-snug">
+                      {data.comparison.heading}
+                    </h2>
+                    <p className="mt-2 text-sm text-stone-600 leading-[1.85]">
+                      {data.comparison.intro}
+                    </p>
+                    <div className="mt-5 overflow-x-auto rounded-2xl border border-brand-sand/80">
+                      <table className="w-full text-right border-collapse text-xs sm:text-sm">
+                        <thead className="bg-stone-900 text-stone-100">
+                          <tr>
+                            {data.comparison.headers.map((h, i) => (
+                              <th key={h} className={`py-3.5 px-4 sm:px-5 font-bold ${i === 1 ? 'text-[#E5A924]' : ''}`}>
+                                {h}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-brand-sand/50 bg-white">
+                          {data.comparison.rows.map((row, rIdx) => (
+                            <tr key={rIdx} className="hover:bg-brand-cream/40 transition-colors">
+                              {row.map((cell, cIdx) => (
+                                <td key={cIdx} className={`py-3.5 px-4 sm:px-5 ${cIdx === 0 ? 'font-bold text-stone-900' : 'text-stone-700'}`}>
+                                  {cell}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </section>
+                )}
+              </article>
+            )}
 
             <FlooringAreaEstimator
               defaultMaterial={isSpc ? 'spc-straight' : 'lvt'}
@@ -144,6 +243,25 @@ export default function ArabicFlooringClient({ data }) {
                 ))}
               </div>
             </section>
+
+            {data.internalLinks?.length > 0 && (
+              <div className="rounded-3xl border border-brand-sand bg-white p-6 shadow-xs">
+                <span className="text-[11px] font-bold text-amber-800">
+                  روابط مهمة ومناطق التوريد في الإمارات
+                </span>
+                <div className="mt-3 flex flex-wrap gap-2 text-xs">
+                  {data.internalLinks.map(item => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className="rounded-xl border border-brand-sand bg-brand-cream px-3.5 py-2 font-semibold text-stone-800 hover:border-[#E5A924] transition"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
 
             <div className="flex flex-wrap items-center gap-3 text-xs">
               <Link

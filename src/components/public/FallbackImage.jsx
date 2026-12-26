@@ -1,8 +1,8 @@
 import React from 'react';
+import { optimizeCloudinaryUrl } from '../../utils/seoHelpers.js';
 
 export function optimizedCloudinaryUrl(src, width) {
-  if (!width || !/^https:\/\/res\.cloudinary\.com\//i.test(src || '')) return src;
-  return src.replace('/image/upload/', `/image/upload/f_auto,q_auto,c_limit,w_${width}/`);
+  return optimizeCloudinaryUrl(src, width);
 }
 
 export default function FallbackImage({
@@ -13,28 +13,36 @@ export default function FallbackImage({
   cloudinaryWidth,
   decoding = 'async',
   loading = 'lazy',
+  fetchPriority,
+  onLoad,
+  onError,
   ...props
 }) {
   const optimizedSrc = optimizedCloudinaryUrl(src, cloudinaryWidth);
   const [currentSrc, setCurrentSrc] = React.useState(optimizedSrc || fallbackSrc);
-  const [isLoaded, setIsLoaded] = React.useState(false);
+  const [isLoaded, setIsLoaded] = React.useState(loading === 'eager');
 
   React.useEffect(() => {
     setCurrentSrc(optimizedSrc || fallbackSrc);
   }, [optimizedSrc, fallbackSrc]);
 
+  const priorityProp = fetchPriority ? { fetchpriority: fetchPriority } : {};
+
   return (
     <img
+      {...props}
+      {...priorityProp}
       loading={loading}
       decoding={decoding}
       src={currentSrc}
       alt={alt}
       onLoad={(event) => {
         setIsLoaded(true);
-        props.onLoad?.(event);
+        onLoad?.(event);
       }}
       className={`${className} transition-opacity duration-300 ${isLoaded ? 'opacity-100' : 'opacity-90'}`}
       onError={(event) => {
+        onError?.(event);
         if (event.currentTarget.dataset.fallbackApplied === 'true') return;
         event.currentTarget.dataset.fallbackApplied = 'true';
         event.currentTarget.src = fallbackSrc;

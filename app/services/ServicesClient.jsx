@@ -35,7 +35,11 @@ export default function ServicesClient({ services = [] }) {
                       title: 'SPC & LVT Flooring Guidance',
                       desc: 'Not sure whether rigid core SPC planks or quieter LVT luxury vinyl tiles fit your room better? Share your floor plan and how the space is used—our team will help you narrow down the right thickness, wear layer, and finish.',
                       href: '/category/flooring-products',
-                      linkText: 'Explore Flooring Collections'
+                      linkText: 'Explore Flooring Collections',
+                      extraLinks: [
+                        { label: 'SPC Flooring Dubai', href: '/product/spc-flooring' },
+                        { label: 'LVT Flooring UAE', href: '/product/lvt-flooring' }
+                      ]
                     },
                     {
                       title: 'Complimentary Material Sample Boxes',
@@ -61,13 +65,24 @@ export default function ServicesClient({ services = [] }) {
                       </div>
                       <div className="mt-6 pt-4 border-t border-stone-100 flex flex-wrap items-center gap-3">
                         {item.href ? (
-                          <Link
-                            href={item.href}
-                            className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-brand-cream border border-brand-sand text-brand-charcoal rounded-xl text-xs font-bold hover:border-brand-gold transition"
-                          >
-                            <span>{item.linkText}</span>
-                            <ArrowRight className="w-3.5 h-3.5" />
-                          </Link>
+                          <>
+                            <Link
+                              href={item.href}
+                              className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-brand-cream border border-brand-sand text-brand-charcoal rounded-xl text-xs font-bold hover:border-brand-gold transition"
+                            >
+                              <span>{item.linkText}</span>
+                              <ArrowRight className="w-3.5 h-3.5" />
+                            </Link>
+                            {item.extraLinks?.map(ext => (
+                              <Link
+                                key={ext.href}
+                                href={ext.href}
+                                className="inline-flex items-center gap-1 px-3.5 py-2.5 bg-white border border-brand-sand text-amber-900 rounded-xl text-xs font-semibold hover:border-brand-gold transition"
+                              >
+                                <span>{ext.label}</span>
+                              </Link>
+                            ))}
+                          </>
                         ) : (
                           <button
                             type="button"

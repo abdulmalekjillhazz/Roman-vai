@@ -1,20 +1,21 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import axios from 'axios';
-import { ArrowRight, Mail, MessageCircle } from 'lucide-react';
+import { ArrowRight, Mail, MessageCircle, Star } from 'lucide-react';
 import FallbackImage from '../components/public/FallbackImage.jsx';
 import OfficialArchiveVaultCard from '../components/public/OfficialArchiveVaultCard.jsx';
 import FlooringAreaEstimator from '../components/public/FlooringAreaEstimator.jsx';
 import PrintSpecButton from '../components/public/PrintSpecButton.jsx';
 import PrintableSpecHeader from '../components/public/PrintableSpecHeader.jsx';
 import { getWhatsAppInquiryLink } from '../utils/whatsappHelper.js';
+import { buildProductImageAlt } from '../utils/seoHelpers.js';
 import { OFFICIAL_EMAIL, PRODUCT_SEO_CONTENT } from '../config/seoContent.js';
 import cloudCatalog from '../../data/products_cloudinary.json';
 import localCatalog from '../../data/products_data.json';
 
 const STATIC_CATALOG = cloudCatalog.length ? cloudCatalog : localCatalog;
 
-export default function ProductDetailPage({ onOpenQuote, slug, initialProduct = null }) {
+export default function ProductDetailPage({ onOpenQuote, slug, initialProduct = null, reviewsSummary = null }) {
   const [product, setProduct] = useState(initialProduct);
   const [selectedImage, setSelectedImage] = useState(0);
   const [loading, setLoading] = useState(!initialProduct);
@@ -43,7 +44,9 @@ export default function ProductDetailPage({ onOpenQuote, slug, initialProduct = 
           throw new Error(`Product API returned invalid data for "${slug}".`);
         }
         setProduct(res.data);
-        setSelectedImage(0);
+        if (!hasMatchingInitial || res.data.images?.[0] !== initialProduct?.images?.[0]) {
+          setSelectedImage(0);
+        }
       })
       .catch(error => {
         if (controller.signal.aborted) return;
@@ -116,10 +119,13 @@ export default function ProductDetailPage({ onOpenQuote, slug, initialProduct = 
             <div className="relative h-80 sm:h-96 md:h-[420px] rounded-2xl bg-stone-100 overflow-hidden border border-brand-sand/50 shadow-inner">
               <FallbackImage
                 src={images[selectedImage] || images[0] || fallbackImage}
-                alt={seoCopy ? `${seoCopy.h1} finish texture` : `${product.name} architectural surface in Dubai`}
+                alt={buildProductImageAlt(product.slug, product.name, images[selectedImage] || images[0] || fallbackImage, selectedImage)}
                 className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                 fallbackSrc={fallbackImage}
                 cloudinaryWidth={1200}
+                width={1200}
+                height={900}
+                fetchPriority="high"
                 loading="eager"
                 decoding="async"
               />
@@ -160,10 +166,12 @@ export default function ProductDetailPage({ onOpenQuote, slug, initialProduct = 
                     >
                       <FallbackImage
                         src={img || fallbackImage}
-                        alt={`${product.name} finish sample ${idx + 1}`}
+                        alt={buildProductImageAlt(product.slug, product.name, img || fallbackImage, idx + 1)}
                         className="h-full w-full object-cover"
                         fallbackSrc={fallbackImage}
                         cloudinaryWidth={160}
+                        width={80}
+                        height={80}
                         loading="lazy"
                         decoding="async"
                       />
@@ -187,6 +195,14 @@ export default function ProductDetailPage({ onOpenQuote, slug, initialProduct = 
               <p className="font-sans text-sm text-brand-muted mt-4 leading-relaxed">
                 {seoCopy?.lead || product.description}
               </p>
+
+              {reviewsSummary?.reviewCount > 0 && (
+                <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-amber-300/70 bg-amber-50/70 px-3.5 py-1.5 text-xs font-semibold text-amber-950">
+                  <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                  <span>{reviewsSummary.ratingValue} / 5</span>
+                  <span className="text-stone-500">({reviewsSummary.reviewCount} verified {reviewsSummary.reviewCount === 1 ? 'review' : 'reviews'})</span>
+                </div>
+              )}
 
               {/* Technical Spec Sheet Table */}
               <div className="mt-8 rounded-2xl border border-brand-sand bg-brand-cream/60 p-5 sm:p-6">
@@ -375,19 +391,24 @@ export default function ProductDetailPage({ onOpenQuote, slug, initialProduct = 
                   Helpful UAE Guides &amp; Regions
                 </span>
                 <div className="mt-3 flex flex-wrap gap-2 text-xs">
+                  <Link href="/category/flooring-products" className="rounded-xl border border-brand-sand bg-brand-cream px-3.5 py-2 font-semibold hover:border-[#E5A924]">All Flooring Products</Link>
                   <Link href="/spc-flooring/herringbone" className="rounded-xl border border-brand-sand bg-brand-cream px-3.5 py-2 font-semibold hover:border-[#E5A924]">Herringbone SPC Dubai</Link>
+                  <Link href="/guides" className="rounded-xl border border-brand-sand bg-brand-cream px-3.5 py-2 font-semibold hover:border-[#E5A924]">Flooring Guides</Link>
                   <Link href="/guides/spc-vs-lvt-flooring-uae" className="rounded-xl border border-brand-sand bg-brand-cream px-3.5 py-2 font-semibold hover:border-[#E5A924]">SPC vs LVT UAE</Link>
                   <Link href="/guides/spc-flooring-over-existing-tiles-dubai" className="rounded-xl border border-brand-sand bg-brand-cream px-3.5 py-2 font-semibold hover:border-[#E5A924]">Install Over Tiles</Link>
                   <Link href="/guides/lvt-glue-down-vs-click-lock-uae" className="rounded-xl border border-brand-sand bg-brand-cream px-3.5 py-2 font-semibold hover:border-[#E5A924]">LVT Glue-Down vs Click</Link>
                   <Link href="/guides/what-affects-flooring-quote-uae" className="rounded-xl border border-brand-sand bg-brand-cream px-3.5 py-2 font-semibold hover:border-[#E5A924]">What Affects a Quote?</Link>
+                  <Link href="/projects" className="rounded-xl border border-brand-sand bg-white px-3.5 py-2 font-semibold hover:border-[#E5A924]">UAE Projects Portfolio</Link>
                   <Link href="/flooring/abu-dhabi" className="rounded-xl border border-brand-sand bg-white px-3.5 py-2 font-semibold hover:border-[#E5A924]">Abu Dhabi</Link>
                   <Link href="/flooring/sharjah" className="rounded-xl border border-brand-sand bg-white px-3.5 py-2 font-semibold hover:border-[#E5A924]">Sharjah</Link>
                   <Link href="/flooring/ajman" className="rounded-xl border border-brand-sand bg-white px-3.5 py-2 font-semibold hover:border-[#E5A924]">Ajman</Link>
                   <Link
                     href={product.slug === 'spc-flooring' ? '/ar/spc-flooring-dubai' : '/ar/lvt-flooring-dubai'}
+                    hrefLang="ar-AE"
+                    lang="ar"
                     className="rounded-xl border border-amber-400/60 bg-amber-50 px-3.5 py-2 font-bold text-amber-950 hover:bg-amber-100"
                   >
-                    {product.slug === 'spc-flooring' ? 'العربية: أرضيات SPC دبي' : 'العربية: أرضيات LVT دبي'}
+                    {product.slug === 'spc-flooring' ? 'العربية: أرضيات SPC دبي' : 'العربية: أرضيات LVT الإمارات'}
                   </Link>
                 </div>
               </div>

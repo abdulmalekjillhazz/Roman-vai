@@ -202,7 +202,19 @@ export default function HomePage({ onOpenQuote, categorySlug }) {
           <p className="max-w-md text-xs sm:text-sm leading-relaxed text-stone-600 font-sans">
             {categorySlug && CATEGORY_SEO_CONTENT[categorySlug]?.intro
               ? CATEGORY_SEO_CONTENT[categorySlug].intro
-              : 'Engineered architectural surfaces for luxury residential villas, commercial developments, and hospitality projects. Instant UAE supply and physical sample boxes.'}
+              : (
+                <>
+                  Engineered architectural surfaces for luxury villas, commercial fit-outs, and hospitality projects—including{' '}
+                  <Link href="/product/spc-flooring" className="font-semibold text-amber-900 underline decoration-amber-400/70 underline-offset-2 hover:text-stone-950">
+                    SPC flooring in Dubai
+                  </Link>{' '}
+                  and{' '}
+                  <Link href="/product/lvt-flooring" className="font-semibold text-amber-900 underline decoration-amber-400/70 underline-offset-2 hover:text-stone-950">
+                    LVT flooring across the UAE
+                  </Link>
+                  . Instant supply and physical sample boxes.
+                </>
+              )}
           </p>
         </div>
 

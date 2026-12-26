@@ -95,10 +95,22 @@ export default function GuidesIndexClient() {
                   Chat on WhatsApp
                 </a>
                 <Link
+                  href="/product/spc-flooring"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-xs font-bold text-white hover:bg-white/20 transition"
+                >
+                  SPC Flooring Dubai
+                </Link>
+                <Link
+                  href="/product/lvt-flooring"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-xs font-bold text-white hover:bg-white/20 transition"
+                >
+                  LVT Flooring UAE
+                </Link>
+                <Link
                   href="/spc-flooring/herringbone"
                   className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-xs font-bold text-white hover:bg-white/20 transition"
                 >
-                  Explore Herringbone SPC
+                  Herringbone SPC
                 </Link>
               </div>
             </div>

@@ -72,9 +72,9 @@ export default function EmirateClient({ emirate }) {
               </h2>
               <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {[
-                  { title: 'SPC Rigid Core Flooring', desc: '100% waterproof click-lock planks with 1.5 mm IXPE backing.', href: '/product/spc-flooring' },
-                  { title: 'Herringbone SPC Flooring', desc: '600 × 100 mm left/right A/B interlocking parquet planks.', href: '/spc-flooring/herringbone' },
-                  { title: 'LVT Luxury Vinyl Tiles', desc: 'Quiet, R10 anti-slip stone, concrete & wood finishes.', href: '/product/lvt-flooring' }
+                  { title: 'SPC Rigid Core Flooring', desc: '100% waterproof click-lock planks with 1.5 mm IXPE backing.', cta: 'Explore SPC Flooring Dubai', href: '/product/spc-flooring' },
+                  { title: 'Herringbone SPC Flooring', desc: '600 × 100 mm left/right A/B interlocking parquet planks.', cta: 'Explore Herringbone SPC', href: '/spc-flooring/herringbone' },
+                  { title: 'LVT Luxury Vinyl Tiles', desc: 'Quiet, R10 anti-slip stone, concrete & wood finishes.', cta: 'Explore LVT Flooring UAE', href: '/product/lvt-flooring' }
                 ].map(item => (
                   <Link
                     key={item.href}
@@ -84,7 +84,7 @@ export default function EmirateClient({ emirate }) {
                     <h3 className="font-display text-sm font-bold text-stone-900 group-hover:text-amber-900">{item.title}</h3>
                     <p className="mt-1.5 text-xs text-stone-600 leading-relaxed">{item.desc}</p>
                     <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-amber-900">
-                      View Details <ArrowRight className="w-3.5 h-3.5" />
+                      {item.cta} <ArrowRight className="w-3.5 h-3.5" />
                     </span>
                   </Link>
                 ))}
@@ -115,6 +115,12 @@ export default function EmirateClient({ emirate }) {
               ))}
               <Link href="/guides/spc-vs-lvt-flooring-uae" className="rounded-xl border border-brand-sand bg-white px-3.5 py-2 font-semibold hover:border-[#E5A924]">
                 SPC vs LVT Guide
+              </Link>
+              <Link href="/ar/spc-flooring-dubai" hrefLang="ar-AE" lang="ar" className="rounded-xl border border-amber-400/60 bg-amber-50 px-3.5 py-2 font-bold text-amber-950 hover:bg-amber-100">
+                أرضيات SPC دبي
+              </Link>
+              <Link href="/ar/lvt-flooring-dubai" hrefLang="ar-AE" lang="ar" className="rounded-xl border border-amber-400/60 bg-amber-50 px-3.5 py-2 font-bold text-amber-950 hover:bg-amber-100">
+                أرضيات LVT الإمارات
               </Link>
             </div>
           </div>

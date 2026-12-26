@@ -5,10 +5,24 @@ import { ARABIC_LANDING_PAGES, EMIRATE_PAGES, FLOOR_GUIDES } from '../../src/con
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://classicaldecorid.com';
 
+const BILINGUAL_PAIRS = {
+  'product/spc-flooring': { en: 'product/spc-flooring', ar: 'ar/spc-flooring-dubai' },
+  'ar/spc-flooring-dubai': { en: 'product/spc-flooring', ar: 'ar/spc-flooring-dubai' },
+  'product/lvt-flooring': { en: 'product/lvt-flooring', ar: 'ar/lvt-flooring-dubai' },
+  'ar/lvt-flooring-dubai': { en: 'product/lvt-flooring', ar: 'ar/lvt-flooring-dubai' }
+};
+
+function formatLastmod(value, fallbackDate) {
+  if (!value) return fallbackDate;
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? fallbackDate : date.toISOString().split('T')[0];
+}
+
 export async function GET() {
   let items = cloudCatalog.length ? cloudCatalog : localCatalog;
   let services = [];
   let projects = [];
+  const today = new Date().toISOString().split('T')[0];
 
   try {
     const res = await fetch(`${SITE_URL}/api/products?limit=200`, { next: { revalidate: 300 } });
@@ -71,8 +85,8 @@ export async function GET() {
 
   const arabicPages = Object.keys(ARABIC_LANDING_PAGES).map(slug => ({
     url: `ar/${slug}`,
-    priority: '0.85',
-    changefreq: 'monthly'
+    priority: '0.9',
+    changefreq: 'weekly'
   }));
 
   const categoryPages = categories.map(cat => ({
@@ -81,22 +95,29 @@ export async function GET() {
     changefreq: 'weekly'
   }));
 
-  const productPages = items.map(prod => ({
-    url: `product/${prod.slug || prod.id}`,
-    priority: '0.7',
-    changefreq: 'weekly'
-  }));
+  const productPages = items.map(prod => {
+    const slug = prod.slug || prod.id;
+    const isFlagship = slug === 'spc-flooring' || slug === 'lvt-flooring';
+    return {
+      url: `product/${slug}`,
+      priority: isFlagship ? '0.95' : '0.7',
+      changefreq: 'weekly',
+      lastmod: formatLastmod(prod.updatedAt, today)
+    };
+  });
 
   const servicePages = services.map(svc => ({
     url: `services/${svc.slug}`,
     priority: '0.7',
-    changefreq: 'weekly'
+    changefreq: 'weekly',
+    lastmod: formatLastmod(svc.updatedAt, today)
   }));
 
   const projectPages = projects.map(proj => ({
     url: `projects/${proj.slug}`,
     priority: '0.7',
-    changefreq: 'weekly'
+    changefreq: 'weekly',
+    lastmod: formatLastmod(proj.updatedAt, today)
   }));
 
   const allUrls = [
@@ -111,16 +132,24 @@ export async function GET() {
   ];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${allUrls
-  .map(
-    page => `  <url>
-    <loc>${SITE_URL}/${page.url}</loc>
-    <lastmod>${new Date().toISOString().split('T')[0]}</lastmod>
+  .map(page => {
+    const pair = BILINGUAL_PAIRS[page.url];
+    const xhtmlLinks = pair
+      ? `
+    <xhtml:link rel="alternate" hreflang="en-AE" href="${SITE_URL}/${pair.en}" />
+    <xhtml:link rel="alternate" hreflang="ar-AE" href="${SITE_URL}/${pair.ar}" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}/${pair.en}" />`
+      : '';
+    return `  <url>
+    <loc>${SITE_URL}/${page.url}</loc>${xhtmlLinks}
+    <lastmod>${page.lastmod || today}</lastmod>
     <changefreq>${page.changefreq}</changefreq>
     <priority>${page.priority}</priority>
-  </url>`
-  )
+  </url>`;
+  })
   .join('\n')}
 </urlset>`;
 

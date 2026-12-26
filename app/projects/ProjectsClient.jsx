@@ -90,6 +90,18 @@ export default function ProjectsClient({ projects = [], hasFetchError = false })
               </div>
               <div className="flex flex-wrap items-center gap-3 shrink-0">
                 <Link
+                  href="/product/spc-flooring"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-white/20"
+                >
+                  <span>SPC Flooring Dubai</span>
+                </Link>
+                <Link
+                  href="/product/lvt-flooring"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-white/20"
+                >
+                  <span>LVT Flooring UAE</span>
+                </Link>
+                <Link
                   href="/#product-catalog"
                   className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-white/20"
                 >

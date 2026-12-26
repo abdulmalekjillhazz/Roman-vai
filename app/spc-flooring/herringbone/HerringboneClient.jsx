@@ -145,9 +145,11 @@ export default function HerringboneClient() {
 
             <div className="flex flex-wrap items-center gap-3 text-xs">
               <span className="font-mono uppercase tracking-wider text-stone-500 font-bold">Explore more:</span>
-              <Link href="/product/lvt-flooring" className="rounded-xl border border-brand-sand bg-white px-3.5 py-2 font-semibold hover:border-[#E5A924]">LVT Flooring Dubai</Link>
+              <Link href="/product/spc-flooring" className="rounded-xl border border-brand-sand bg-white px-3.5 py-2 font-semibold hover:border-[#E5A924]">SPC Flooring Dubai</Link>
+              <Link href="/product/lvt-flooring" className="rounded-xl border border-brand-sand bg-white px-3.5 py-2 font-semibold hover:border-[#E5A924]">LVT Flooring UAE</Link>
               <Link href="/guides/spc-vs-lvt-flooring-uae" className="rounded-xl border border-brand-sand bg-white px-3.5 py-2 font-semibold hover:border-[#E5A924]">SPC vs LVT Guide</Link>
               <Link href="/guides/spc-flooring-over-existing-tiles-dubai" className="rounded-xl border border-brand-sand bg-white px-3.5 py-2 font-semibold hover:border-[#E5A924]">Install Over Tiles</Link>
+              <Link href="/ar/spc-flooring-dubai" hrefLang="ar-AE" lang="ar" className="rounded-xl border border-amber-400/60 bg-amber-50 px-3.5 py-2 font-bold text-amber-950 hover:bg-amber-100">أرضيات SPC دبي</Link>
               <a href={`mailto:${OFFICIAL_EMAIL}`} className="inline-flex items-center gap-1 rounded-xl border border-brand-sand bg-white px-3.5 py-2 font-semibold hover:border-[#E5A924]">
                 <Mail className="w-3.5 h-3.5 text-amber-800" />
                 {OFFICIAL_EMAIL}

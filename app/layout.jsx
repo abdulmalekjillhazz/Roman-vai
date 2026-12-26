@@ -3,13 +3,16 @@ import '../src/index.css';
 const businessSchema = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
+  '@id': 'https://classicaldecorid.com/#organization',
   name: 'Classical Decor ID',
   alternateName: 'classicaldecorid',
   slogan: 'DESIGN • DECOR • PERFECT',
   url: 'https://classicaldecorid.com',
+  logo: 'https://classicaldecorid.com/icon-512.png',
   image: 'https://classicaldecorid.com/assets/business-card-cream.jpeg',
   telephone: '+971543532585',
   email: 'contact@classicaldecorid.com',
+  currenciesAccepted: 'AED',
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Dubai',
@@ -68,10 +71,8 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-        <link rel="shortcut icon" href="/favicon.ico" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://res.cloudinary.com" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
